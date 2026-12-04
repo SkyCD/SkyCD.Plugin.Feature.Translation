@@ -61,6 +61,11 @@
         "resolved": "12.1.6",
         "contentHash": "55fcjPpzkzPaSSMczUjpKHKWcuJo6dJHHkLXgT8nMP80ijYASzdPdf86173R7CqPitw8E8nJ229Jqpu/EyUVow=="
       },
+      "Humanizer.Core": {
+        "type": "Transitive",
+        "resolved": "3.0.10",
+        "contentHash": "yZIhtw8sYuvsONzQbZxWpR60tMWYHXoo0DL6nyOqSFiU5POjBTSEyWFpTQtJEZuy+oqiYTXKXY/Mjx7KnqIQFw=="
+      },
       "IconPacks.Avalonia": {
         "type": "Transitive",
         "resolved": "2.0.0",
@@ -584,6 +589,12 @@
         "resolved": "2.6.0",
         "contentHash": "XE8a+11nZg0LRaf+RGABEWaHIf8yGd5w8v/Ra1iWxMBmAVzwuKbW7G21mS0U7w7sh1lYcgckInWGgnz4qyET8A=="
       },
+      "skycd.formatting": {
+        "type": "Project",
+        "dependencies": {
+          "Humanizer.Core": "[3.0.10, )"
+        }
+      },
       "skycd.plugin.feature.translation": {
         "type": "Project",
         "dependencies": {
@@ -601,6 +612,7 @@
           "Avalonia": "[12.1.6, )",
           "IconPacks.Avalonia": "[2.0.0, )",
           "IconPacks.Avalonia.Lucide": "[2.0.0, )",
+          "SkyCD.Formatting": "[1.0.0, )",
           "SkyCD.Resource.Icons.Lobe": "[6.21.0, )",
           "SkyCD.SDK": "[3.0.0-alpha.14, 3.0.0-alpha.14]",
           "SmartFormat": "[3.6.2, )",
