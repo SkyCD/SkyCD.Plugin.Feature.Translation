@@ -1,0 +1,31 @@
+using System.IO;
+using System.Reflection;
+using SkyCD.Plugin.Feature.Translation;
+using SkyCD.SDK.Lifecycle;
+using SkyCD.Translation.Contracts;
+using Xunit;
+
+namespace SkyCD.Plugin.Feature.Translation.Tests;
+
+public sealed class PluginMetadataTests
+{
+    [Fact]
+    public void RegistersTheStableTranslationProviderId()
+    {
+        var assembly = typeof(TranslationPlugin).Assembly;
+
+        var id = assembly.GetCustomAttribute<PluginIdAttribute>();
+
+        Assert.NotNull(id);
+        Assert.Equal(ITranslator.ProviderId, id.Id);
+    }
+
+    [Fact]
+    public void EmbedsTheMarketplaceIcon()
+    {
+        using var icon = typeof(TranslationPlugin).Assembly.GetManifestResourceStream("SkyCD.Plugin.Icon.ico");
+
+        Assert.NotNull(icon);
+        Assert.True(icon.Length > 0);
+    }
+}

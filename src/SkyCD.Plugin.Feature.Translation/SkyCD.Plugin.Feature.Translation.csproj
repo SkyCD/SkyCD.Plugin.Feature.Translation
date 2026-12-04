@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <Version>0.1.0</Version>
+        <Company>SkyCD</Company>
+        <Authors>SkyCD</Authors>
+        <AssemblyTitle>Translation</AssemblyTitle>
+        <Description>Translates selected GenDesc template values with a configurable translation provider.</Description>
+        <RepositoryUrl>https://github.com/SkyCD/SkyCD.Plugin.Feature.Translation</RepositoryUrl>
+        <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+        <PackageLicenseExpression>BSD-2-Clause</PackageLicenseExpression>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+        <NoWarn>$(NoWarn);NU5128</NoWarn>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="SkyCD.SDK" Version="[$(SkyCdSdkVersion)]" PrivateAssets="all" />
+        <PackageReference Include="Avalonia" Version="12.1.6" />
+        <PackageReference Include="IconPacks.Avalonia" Version="2.0.0" />
+        <PackageReference Include="IconPacks.Avalonia.Lucide" Version="2.0.0" />
+        <!-- SkyCD supplies its UI helpers and the translation contract at runtime. -->
+        <ProjectReference Include="$(SkyCDHostRoot)/src/SkyCD.Translation.Contracts/SkyCD.Translation.Contracts.csproj" PrivateAssets="all" Private="false" />
+        <ProjectReference Include="$(SkyCDHostRoot)/src/SkyCD.UI/SkyCD.UI.csproj" PrivateAssets="all" Private="false" />
+    </ItemGroup>
+    <ItemGroup>
+        <InternalsVisibleTo Include="SkyCD.Plugin.Feature.Translation.Tests" />
+        <InternalsVisibleTo Include="SkyCD.Plugin.Feature.GenDesc.Tests" />
+        <InternalsVisibleTo Include="SkyCD.UI.Tests" />
+        <AssemblyMetadata Include="AuthorUrl" Value="https://sourceforge.net/projects/skycd/" />
+    </ItemGroup>
+    <ItemGroup>
+        <None Include="../../LICENSE;../../README.md" Pack="true" PackagePath="" />
+        <EmbeddedResource Include="Assets/icon.ico" LogicalName="SkyCD.Plugin.Icon.ico" />
+    </ItemGroup>
+</Project>
