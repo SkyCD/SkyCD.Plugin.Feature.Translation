@@ -21,6 +21,7 @@ internal static class TranslationSettingsText
     public const string AzureSetupLink = Prefix + "AzureSetupLink";
     public const string UnavailableAi = Prefix + "UnavailableAi";
     public const string UnavailableAiSetup = Prefix + "UnavailableAiSetup";
+    public const string AiBackendSetup = Prefix + "AiBackendSetup";
 
     public const string TestProvider = Prefix + "TestProvider";
     public const string TestUsage = Prefix + "TestUsage";
@@ -52,6 +53,7 @@ internal static class TranslationSettingsText
             ui.AzureSetupLink: Open Azure Translator resource
             ui.UnavailableAi: Unavailable AI backend
             ui.UnavailableAiSetup: Enable and configure this model or ACP agent in Plugins.
+            ui.AiBackendSetup: Sends translation requests to the selected AI backend. Configure agents and providers under Options → Plugins.
             ui.TestProvider: Test
             ui.TestUsage: The test sends a short sample translation request, which may use your provider quota or incur charges.
             ui.TestRunning: Testing the translation provider…
@@ -80,6 +82,7 @@ internal static class TranslationSettingsText
             ui.AzureSetupLink: Atidaryti „Azure Translator“ išteklių
             ui.UnavailableAi: DI teikėjas nepasiekiamas
             ui.UnavailableAiSetup: Papildinių skiltyje įjunkite ir sukonfigūruokite šį modelį arba ACP agentą.
+            ui.AiBackendSetup: Vertimo užklausos siunčiamos pasirinktam DI teikėjui. Agentus ir teikėjus sukonfigūruokite skiltyje Parinktys → Papildiniai.
             ui.TestProvider: Išbandyti
             ui.TestUsage: Bandymas siunčia trumpą vertimo užklausą, kuri gali sumažinti teikėjo kvotą arba būti apmokestinta.
             ui.TestRunning: Bandomas vertimo teikėjas…
