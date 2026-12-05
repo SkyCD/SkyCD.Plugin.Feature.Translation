@@ -34,6 +34,9 @@ internal static class TranslationSettingsText
     public const string TestTimeout = Prefix + "TestTimeout";
     public const string TestUnavailable = Prefix + "TestUnavailable";
     public const string TestFailed = Prefix + "TestFailed";
+    public const string TestAgentStart = Prefix + "TestAgentStart";
+    public const string TestAuthenticationRequired = Prefix + "TestAuthenticationRequired";
+    public const string TestEmptyResult = Prefix + "TestEmptyResult";
 
     public static IReadOnlyDictionary<string, string> Catalogs { get; } = new Dictionary<string, string>
     {
@@ -64,6 +67,9 @@ internal static class TranslationSettingsText
             ui.TestTimeout: The test timed out. Check your connection or try again later.
             ui.TestUnavailable: This AI target is unavailable. Enable and configure it in Plugins.
             ui.TestFailed: The provider did not return a usable translation. Check its configuration and service status, then try again.
+            ui.TestAgentStart: The AI agent failed to start. Check that its executable is installed and SkyCD is allowed to launch it, then try again.
+            ui.TestAuthenticationRequired: The AI backend needs authentication. Complete the agent sign-in, or check the provider API key, then try again.
+            ui.TestEmptyResult: The AI backend returned an empty response. Check its configuration and service status, then try again.
             """,
         ["lt"] = """
             ui.Title: Vertimai
@@ -92,6 +98,9 @@ internal static class TranslationSettingsText
             ui.TestTimeout: Baigėsi bandymo laukimo laikas. Patikrinkite ryšį arba bandykite vėliau.
             ui.TestUnavailable: Šis DI teikėjas nepasiekiamas. Įjunkite ir sukonfigūruokite jį papildinių skiltyje.
             ui.TestFailed: Teikėjas negrąžino tinkamo vertimo. Patikrinkite jo konfigūraciją ir paslaugos būseną, tada bandykite dar kartą.
+            ui.TestAgentStart: Nepavyko paleisti DI agento. Patikrinkite, ar jo vykdomasis failas įdiegtas ir ar „SkyCD“ gali jį paleisti, tada bandykite dar kartą.
+            ui.TestAuthenticationRequired: DI teikėjui reikia autentifikavimo. Užbaikite agento prisijungimą arba patikrinkite teikėjo API raktą, tada bandykite dar kartą.
+            ui.TestEmptyResult: DI teikėjas grąžino tuščią atsaką. Patikrinkite jo konfigūraciją ir paslaugos būseną, tada bandykite dar kartą.
             """
     };
 }
