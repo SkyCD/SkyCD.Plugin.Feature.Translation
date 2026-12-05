@@ -121,7 +121,7 @@ public sealed class TranslationProviderTestFlowTests
         }));
 
         var test = TranslationProviderTest.RunAsync(Settings("google"), null, cancellation.Token, client);
-        await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        await started.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
         Assert.False(test.IsCompleted);
         cancellation.Cancel();
 
