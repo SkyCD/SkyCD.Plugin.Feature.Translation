@@ -2,7 +2,7 @@ using System.IO;
 using System.Reflection;
 using SkyCD.Plugin.Feature.Translation;
 using SkyCD.SDK.Lifecycle;
-using SkyCD.Translation.Contracts;
+using SkyCD.Plugin.Feature.Translation.Contracts;
 using Xunit;
 
 namespace SkyCD.Plugin.Feature.Translation.Tests;

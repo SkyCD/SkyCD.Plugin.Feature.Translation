@@ -10,7 +10,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
-using SkyCD.Translation.Contracts;
+using SkyCD.Plugin.Feature.Translation.Contracts;
 using SkyCD.Plugin.Feature.Translation.Configuration;
 using SkyCD.Plugin.Feature.Translation.Exceptions;
 using SkyCD.Plugin.Feature.Translation.Parsing;

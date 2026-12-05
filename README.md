@@ -7,10 +7,11 @@ Install **Translation** from **Options → Plugins → Browse** and restart SkyC
 
 ## Build
 
-The plugin uses host-supplied SkyCD assemblies (`SkyCD.UI` and `SkyCD.Translation.Contracts`), so
-a SkyCD checkout must be available at `.host/SkyCD` or through the `SkyCDHostRoot` MSBuild
-property. Install the .NET 10 SDK and configure the SkyCD GitHub Packages source with a credential
-that has `read:packages` access.
+The plugin uses the host-supplied `SkyCD.UI` assembly, so a SkyCD checkout must be available
+at `.host/SkyCD` or through the `SkyCDHostRoot` MSBuild property. The translation contracts
+(`SkyCD.Plugin.Feature.Translation.Contracts`) live in `src/` beside the plugin. Install the
+.NET 10 SDK and configure the SkyCD GitHub Packages source with a credential that has
+`read:packages` access.
 
 ```sh
 git clone https://github.com/SkyCD/SkyCD .host/SkyCD
@@ -37,9 +38,10 @@ pwsh -File ../SkyCD/tools/scripts/ci/test-standalone-plugin.ps1 -PluginProject s
 
 ## Releases
 
-After a version bump merges, tag the commit with the package version prefixed by `v`. GitHub
-Actions builds the package, publishes it to GitHub Packages, and attaches it to the GitHub
-Release. The Pages workflow regenerates the marketplace manifest and the NuGet registration feed
-from published releases.
+The plugin and its contracts package version together. After a version bump merges, tag the
+commit with the package version prefixed by `v`. GitHub Actions builds both packages, publishes
+them to GitHub Packages, and attaches them to the GitHub Release. The Pages workflow regenerates
+the marketplace manifest and the NuGet registration feed from published releases; the feed only
+lists the installable plugin package, not the contracts library.
 
 [Marketplace manifest](https://skycd.github.io/SkyCD.Plugin.Feature.Translation/plugins.json) · [NuGet service index](https://skycd.github.io/SkyCD.Plugin.Feature.Translation/index.json)
