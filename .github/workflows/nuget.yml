@@ -22,7 +22,8 @@ jobs:
     uses: SkyCD/SkyCD/.github/workflows/plugin-host-tests.yml@main
     with:
       plugin-ref: ${{ inputs.version && format('v{0}', inputs.version) || github.ref }}
-      skycd-ref: main
+      # Temporary #2504 bridge: the release gate must run against the migrated host until SkyCD/SkyCD#2532 merges, then revert to main.
+      skycd-ref: codex/2504-translation-contract-move
 
   release:
     needs: host-integration
