@@ -22,7 +22,8 @@ jobs:
     uses: SkyCD/SkyCD/.github/workflows/plugin-host-tests.yml@main
     with:
       plugin-ref: ${{ inputs.version && format('v{0}', inputs.version) || github.ref }}
-      skycd-ref: main
+      # Temporary #2504 bridge: the release gate must run against the migrated host until SkyCD/SkyCD#2532 merges, then revert to main.
+      skycd-ref: codex/2504-translation-contract-move
 
   release:
     needs: host-integration
@@ -33,10 +34,23 @@ jobs:
     with:
       publish: ${{ github.event_name == 'push' && github.ref_type == 'tag' || github.event_name == 'workflow_dispatch' && inputs.version != '' }}
       version: ${{ inputs.version || '' }}
-      skycd-ref: 4a9cb5f0fd624802de12938caf74602a4fec94c3
+      skycd-ref: 5c2847616905db0b62c2b41ad9f3d30c6a3e148f
+
+  release-contracts:
+    needs: host-integration
+    permissions:
+      contents: write
+      packages: write
+    uses: SkyCD/SkyCD/.github/workflows/plugin-release.yml@main
+    with:
+      publish: ${{ github.event_name == 'push' && github.ref_type == 'tag' || github.event_name == 'workflow_dispatch' && inputs.version != '' }}
+      version: ${{ inputs.version || '' }}
+      package-id: SkyCD.Plugin.Feature.Translation.Contracts
+      project: src/SkyCD.Plugin.Feature.Translation.Contracts/SkyCD.Plugin.Feature.Translation.Contracts.csproj
+      skycd-ref: 5c2847616905db0b62c2b41ad9f3d30c6a3e148f
 
   pack:
-    needs: release
+    needs: [release, release-contracts]
     runs-on: ubuntu-latest
     steps:
       - name: Confirm shared release validation completed

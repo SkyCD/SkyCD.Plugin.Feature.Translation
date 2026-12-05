@@ -2,7 +2,7 @@
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
-        <Version>0.1.0</Version>
+        <Version>0.2.0</Version>
         <Company>SkyCD</Company>
         <Authors>SkyCD</Authors>
         <AssemblyTitle>Translation</AssemblyTitle>
@@ -19,8 +19,8 @@
         <PackageReference Include="Avalonia" Version="12.1.6" />
         <PackageReference Include="IconPacks.Avalonia" Version="2.0.0" />
         <PackageReference Include="IconPacks.Avalonia.Lucide" Version="2.0.0" />
-        <!-- SkyCD supplies its UI helpers and the translation contract at runtime. -->
-        <ProjectReference Include="$(SkyCDHostRoot)/src/SkyCD.Translation.Contracts/SkyCD.Translation.Contracts.csproj" PrivateAssets="all" Private="false" />
+        <!-- SkyCD supplies its UI helpers at runtime; the contracts ship in the sibling contracts package. -->
+        <ProjectReference Include="..\SkyCD.Plugin.Feature.Translation.Contracts\SkyCD.Plugin.Feature.Translation.Contracts.csproj" PrivateAssets="all" Private="false" />
         <ProjectReference Include="$(SkyCDHostRoot)/src/SkyCD.UI/SkyCD.UI.csproj" PrivateAssets="all" Private="false" />
     </ItemGroup>
     <ItemGroup>

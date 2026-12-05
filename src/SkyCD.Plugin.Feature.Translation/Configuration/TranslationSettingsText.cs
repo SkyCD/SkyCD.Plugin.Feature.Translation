@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using SkyCD.Translation.Contracts;
+using SkyCD.Plugin.Feature.Translation.Contracts;
 
 namespace SkyCD.Plugin.Feature.Translation.Configuration;
 
