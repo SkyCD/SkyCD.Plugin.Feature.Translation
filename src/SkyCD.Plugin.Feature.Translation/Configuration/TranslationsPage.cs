@@ -46,9 +46,8 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
         Action? saveFields = null;
         return Task.FromResult(new PluginConfigurationPage(() =>
         {
-            var backends = TranslationBackend.All.Concat((aiText?.GetTargets() ?? []).Select(target =>
-                new TranslationBackend(TranslationBackend.AiPrefix + target.Id, target.DisplayName,
-                    PackIconLucideKind.Bot, target.ProcessingDestination))).ToList();
+            var backends = TranslationBackend.All.Concat(
+                (aiText?.GetTargets() ?? []).Select(FromTarget)).ToList();
             var available = backends.Find(backend => backend.Id == selected.Id);
             if (available is null)
             {
@@ -68,7 +67,9 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
                     if (backend is null) return null;
                     Control icon = ProviderBrandIcons.TryCreate(backend.Brand) is not null
                         ? new ProviderBrandIcon { Brand = backend.Brand }
-                        : new PackIconControl { Kind = backend.Icon, VerticalAlignment = VerticalAlignment.Center };
+                        : LlmBackendIcons.TryCreate(backend.Brand)
+                            ?? AgentIcon.TryCreate(backend.IconPaths)
+                            ?? new PackIconControl { Kind = backend.Icon, VerticalAlignment = VerticalAlignment.Center };
                     icon.Bind(Layoutable.WidthProperty, icon.GetResourceObservable("SkyIconSize"));
                     icon.Bind(Layoutable.HeightProperty, icon.GetResourceObservable("SkyIconSize"));
                     var name = new TextBlock { Text = backend.Name, VerticalAlignment = VerticalAlignment.Center };
@@ -336,6 +337,18 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
             });
         }));
     }
+
+    internal static TranslationBackend FromTarget(AiTextTarget target) =>
+        new(TranslationBackend.AiPrefix + target.Id, target.DisplayName,
+            PackIconLucideKind.Bot, target.ProcessingDestination,
+            SetupKey: IsUnknownDestination(target.ProcessingDestination)
+                ? TranslationSettingsText.AiBackendSetup
+                : null,
+            Brand: target.Brand, IconPaths: target.IconPaths);
+
+    private static bool IsUnknownDestination(string? destination) =>
+        string.IsNullOrWhiteSpace(destination) ||
+        string.Equals(destination, "unknown", StringComparison.OrdinalIgnoreCase);
 
     private static StackPanel Field(TextBlock label, Control editor)
     {

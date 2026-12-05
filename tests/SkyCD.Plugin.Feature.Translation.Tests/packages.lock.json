@@ -646,6 +646,11 @@
         "resolved": "5.0.0",
         "contentHash": "dDoKi0PnDz31yAyETfRntsLArTlVAVzUzCIvvEDsDsucrl33Dl8pIJG06ePTJTI3tGpeyHS9Cq7Foc/s4EeKcg=="
       },
+      "SkyCD.Resource.Icons.LlmBackends": {
+        "type": "Transitive",
+        "resolved": "0.2.0",
+        "contentHash": "CLqyDfKVZiRrXk7jVYrkbllqj1CWE/+G6MiX1VgN7yeEegQX7ZkBNhq/2RFq8r01khjhIB6UyK6d9I5OXmJidQ=="
+      },
       "SkyCD.Resource.Icons.Lobe": {
         "type": "Transitive",
         "resolved": "6.21.0",
@@ -747,7 +752,8 @@
         "dependencies": {
           "Avalonia": "[12.1.6, )",
           "IconPacks.Avalonia": "[2.0.0, )",
-          "IconPacks.Avalonia.Lucide": "[2.0.0, )"
+          "IconPacks.Avalonia.Lucide": "[2.0.0, )",
+          "SkyCD.Resource.Icons.LlmBackends": "[0.2.0, )"
         }
       },
       "skycd.plugin.feature.translation.contracts": {
