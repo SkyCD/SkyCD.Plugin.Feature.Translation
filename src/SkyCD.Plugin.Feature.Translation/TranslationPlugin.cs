@@ -153,7 +153,8 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, IA
     private async Task<IReadOnlyList<string>> TranslateWithAiAsync(string targetId, IReadOnlyList<string> values,
         string language, CancellationToken cancellationToken)
     {
-        var api = aiText ?? throw new TranslationRequestException("the selected AI backend is unavailable");
+        var api = aiText ?? throw new AiTextGenerationException(AiTextFailureKind.TargetUnavailable,
+            "the selected AI backend is unavailable");
         var targetLanguage = CultureInfo.GetCultureInfo(language).EnglishName;
         var instructions = $"Translate the supplied plain text to {targetLanguage}. Return only the translation.";
         var translated = new List<string>(values.Count);
@@ -163,7 +164,8 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, IA
                 cancellationToken).ConfigureAwait(false);
             if (string.IsNullOrWhiteSpace(result))
             {
-                throw new TranslationRequestException("the selected AI backend returned an empty result");
+                throw new AiTextGenerationException(AiTextFailureKind.EmptyResult,
+                    "the selected AI backend returned an empty result");
             }
 
             translated.Add(result);

@@ -52,10 +52,27 @@ internal static class TranslationProviderTest
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
-            // Provider exceptions and response bodies can contain credentials.
+            // Provider exceptions and response bodies can contain credentials: only the
+            // machine-readable failure kind reaches the user, never the underlying detail.
             var cause = exception is TranslationRequestException { InnerException: { } inner } ? inner : exception;
             return cause switch
             {
+                AiTextGenerationException { Kind: AiTextFailureKind.AgentNotStarted } =>
+                    TranslationSettingsText.TestAgentStart,
+                AiTextGenerationException { Kind: AiTextFailureKind.AuthenticationRequired } =>
+                    TranslationSettingsText.TestAuthenticationRequired,
+                AiTextGenerationException { Kind: AiTextFailureKind.TimedOut } =>
+                    TranslationSettingsText.TestTimeout,
+                AiTextGenerationException { Kind: AiTextFailureKind.TargetUnavailable } =>
+                    TranslationSettingsText.TestUnavailable,
+                AiTextGenerationException { Kind: AiTextFailureKind.EmptyResult } =>
+                    TranslationSettingsText.TestEmptyResult,
+                AiTextGenerationException { Kind: AiTextFailureKind.NetworkUnreachable } =>
+                    TranslationSettingsText.TestNetwork,
+                AiTextGenerationException { Kind: AiTextFailureKind.RateLimited } =>
+                    TranslationSettingsText.TestQuota,
+                AiTextGenerationException { Kind: AiTextFailureKind.RequestRejected } =>
+                    TranslationSettingsText.TestRejected,
                 HttpRequestException
                 {
                     StatusCode: HttpStatusCode.BadRequest or HttpStatusCode.Unauthorized
