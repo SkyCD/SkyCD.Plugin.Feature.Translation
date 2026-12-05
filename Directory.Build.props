@@ -3,5 +3,10 @@
         <SkyCdSdkVersion>3.0.0-alpha.14</SkyCdSdkVersion>
         <SkyCDHostRoot Condition="'$(SkyCDHostRoot)' == ''">$(MSBuildThisFileDirectory).host/SkyCD</SkyCDHostRoot>
         <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+        <!--
+          One version for both packages this repository publishes, because the shared release workflow
+          requires the tag to equal v<PackageVersion> of the packed project. Bump here, then tag.
+        -->
+        <TranslationPackageVersion>0.1.1</TranslationPackageVersion>
     </PropertyGroup>
 </Project>

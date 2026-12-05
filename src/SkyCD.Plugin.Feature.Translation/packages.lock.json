@@ -507,7 +507,7 @@
           "Humanizer.Core": "[3.0.10, )"
         }
       },
-      "skycd.translation.contracts": {
+      "skycd.plugin.feature.translation.contracts": {
         "type": "Project"
       },
       "skycd.ui": {

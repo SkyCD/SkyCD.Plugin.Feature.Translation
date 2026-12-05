@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <Version>$(TranslationPackageVersion)</Version>
+        <Company>SkyCD</Company>
+        <Authors>SkyCD</Authors>
+        <AssemblyTitle>Translation Contracts</AssemblyTitle>
+        <Description>The ITranslator and ITranslationConsumer seam shared between the Translation provider plugin and the plugins consuming it.</Description>
+        <RepositoryUrl>https://github.com/SkyCD/SkyCD.Plugin.Feature.Translation</RepositoryUrl>
+        <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+        <PackageLicenseExpression>BSD-2-Clause</PackageLicenseExpression>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+    </PropertyGroup>
+    <ItemGroup>
+        <None Include="../../LICENSE;../../README.md" Pack="true" PackagePath="" />
+    </ItemGroup>
+</Project>

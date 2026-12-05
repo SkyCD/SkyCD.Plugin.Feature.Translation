@@ -14,7 +14,7 @@
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="../../src/SkyCD.Plugin.Feature.Translation/SkyCD.Plugin.Feature.Translation.csproj" />
-        <ProjectReference Include="$(SkyCDHostRoot)/src/SkyCD.Translation.Contracts/SkyCD.Translation.Contracts.csproj" />
+        <ProjectReference Include="../../src/SkyCD.Plugin.Feature.Translation.Contracts/SkyCD.Plugin.Feature.Translation.Contracts.csproj" />
         <ProjectReference Include="$(SkyCDHostRoot)/src/SkyCD.UI/SkyCD.UI.csproj" />
     </ItemGroup>
 </Project>

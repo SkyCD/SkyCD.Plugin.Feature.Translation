@@ -25,7 +25,9 @@ jobs:
       skycd-ref: main
 
   release:
-    needs: host-integration
+    # Bootstrap for SkyCD#2504: host main still ships the old contract assembly name, so the
+    # 0.1.1 packages cannot wait for host integration. Restore this needs once the host cutover merges.
+    # needs: host-integration
     permissions:
       contents: write
       packages: write
