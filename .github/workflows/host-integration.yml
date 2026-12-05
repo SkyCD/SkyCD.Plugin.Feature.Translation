@@ -15,5 +15,4 @@ jobs:
   host-tests:
     uses: SkyCD/SkyCD/.github/workflows/plugin-host-tests.yml@main
     with:
-      # Temporary #2504 bridge: validate against the migrated host branch until SkyCD/SkyCD#2532 merges, then revert to main.
-      skycd-ref: codex/2504-translation-contract-move
+      skycd-ref: main
