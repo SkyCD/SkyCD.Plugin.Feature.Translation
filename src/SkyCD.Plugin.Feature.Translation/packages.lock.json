@@ -508,10 +508,7 @@
         }
       },
       "skycd.translation.contracts": {
-        "type": "Project",
-        "dependencies": {
-          "SkyCD.SDK": "[3.0.0-alpha.19, 3.0.0-alpha.19]"
-        }
+        "type": "Project"
       },
       "skycd.ui": {
         "type": "Project",
@@ -521,7 +518,7 @@
           "IconPacks.Avalonia.Lucide": "[2.0.0, )",
           "SkyCD.Formatting": "[1.0.0, )",
           "SkyCD.Resource.Icons.Lobe": "[6.21.0, )",
-          "SkyCD.SDK": "[3.0.0-alpha.19, 3.0.0-alpha.19]",
+          "SkyCD.SDK": "[3.0.0-alpha.14, 3.0.0-alpha.14]",
           "SmartFormat": "[3.6.2, )",
           "YamlDotNet": "[18.1.0, )"
         }
