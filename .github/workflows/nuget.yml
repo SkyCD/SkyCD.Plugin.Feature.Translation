@@ -26,7 +26,7 @@ jobs:
     with:
       publish: ${{ github.event_name == 'push' && github.ref_type == 'tag' || github.event_name == 'workflow_dispatch' && inputs.version != '' }}
       version: ${{ inputs.version || '' }}
-      skycd-ref: 5c2847616905db0b62c2b41ad9f3d30c6a3e148f
+      skycd-ref: c2619fe4f6cd75f5757094bd341cf6862e8bd9e2
 
   release-contracts:
     permissions:
@@ -38,7 +38,7 @@ jobs:
       version: ${{ inputs.version || '' }}
       package-id: SkyCD.Plugin.Feature.Translation.Contracts
       project: src/SkyCD.Plugin.Feature.Translation.Contracts/SkyCD.Plugin.Feature.Translation.Contracts.csproj
-      skycd-ref: 5c2847616905db0b62c2b41ad9f3d30c6a3e148f
+      skycd-ref: c2619fe4f6cd75f5757094bd341cf6862e8bd9e2
 
   pack:
     needs: [release, release-contracts]
