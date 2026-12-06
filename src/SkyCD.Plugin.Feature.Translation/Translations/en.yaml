@@ -15,9 +15,10 @@ window:
     unavailable_ai: Unavailable AI backend
     unavailable_ai_setup: Enable and configure this model or ACP agent in Plugins.
     ai_backend_setup: Sends translation requests to the selected AI backend. Configure agents and providers under Options → Plugins.
-    test: Test
-    test_hint: The test sends a short sample translation request, which may use your provider quota or incur charges.
-    testing: Testing the translation provider…
+    test:
+      button: Test
+      hint: The test sends a short sample translation request, which may use your provider quota or incur charges.
+      action: Testing the translation provider…
 dialog:
   test:
     title: Translation test

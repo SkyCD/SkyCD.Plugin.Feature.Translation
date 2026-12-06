@@ -29,9 +29,9 @@ internal static class TranslationSettingsText
     public const string UnavailableAiSetup = "window.options.unavailable_ai_setup";
     public const string AiBackendSetup = "window.options.ai_backend_setup";
 
-    public const string TestProvider = "window.options.test";
-    public const string TestUsage = "window.options.test_hint";
-    public const string TestRunning = "window.options.testing";
+    public const string TestProvider = "window.options.test.button";
+    public const string TestUsage = "window.options.test.hint";
+    public const string TestRunning = "window.options.test.action";
     public const string TestResultTitle = "dialog.test.title";
     public const string TestSucceeded = "message.test.succeeded";
     public const string TestMissingKey = "message.test.missing_key";

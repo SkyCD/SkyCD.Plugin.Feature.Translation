@@ -15,9 +15,10 @@ window:
     unavailable_ai: DI teikėjas nepasiekiamas
     unavailable_ai_setup: Papildinių skiltyje įjunkite ir sukonfigūruokite šį modelį arba ACP agentą.
     ai_backend_setup: Vertimo užklausos siunčiamos pasirinktam DI teikėjui. Agentus ir teikėjus sukonfigūruokite skiltyje Parinktys → Papildiniai.
-    test: Išbandyti
-    test_hint: Bandymas siunčia trumpą vertimo užklausą, kuri gali sumažinti teikėjo kvotą arba būti apmokestinta.
-    testing: Bandomas vertimo teikėjas…
+    test:
+      button: Išbandyti
+      hint: Bandymas siunčia trumpą vertimo užklausą, kuri gali sumažinti teikėjo kvotą arba būti apmokestinta.
+      action: Bandomas vertimo teikėjas…
 dialog:
   test:
     title: Vertimo bandymas
