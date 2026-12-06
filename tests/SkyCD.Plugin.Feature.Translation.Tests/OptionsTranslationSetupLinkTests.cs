@@ -92,7 +92,7 @@ public sealed class OptionsTranslationSetupLinkTests
         string backend, ThemeVariant? theme = null)
     {
         var page = new TranslationsPage();
-        LocalizationService.Current.Register("plugins.skycd.translation", page);
+        LocalizationService.Current.Register("plugins.feature.translation", page);
         using var configuration = await page.CreatePageAsync(new PluginConfigurationRequest
         {
             ConfigurationId = "translations",
