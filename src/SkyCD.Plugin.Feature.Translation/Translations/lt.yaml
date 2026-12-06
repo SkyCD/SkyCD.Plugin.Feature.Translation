@@ -1,5 +1,5 @@
 window:
-  general:
+  options:
     title: Vertimai
     provider: Teikėjas
     api_key: API raktas
@@ -28,7 +28,7 @@ window:
     test_agent_start: Nepavyko paleisti DI agento. Patikrinkite, ar jo vykdomasis failas įdiegtas ir ar „SkyCD“ gali jį paleisti, tada bandykite dar kartą.
     test_empty_result: DI teikėjas grąžino tuščią atsaką. Patikrinkite jo konfigūraciją ir paslaugos būseną, tada bandykite dar kartą.
 message:
-  general:
+  options:
     test_unavailable: Šis DI teikėjas nepasiekiamas. Įjunkite ir sukonfigūruokite jį papildinių skiltyje.
     test_failed: Teikėjas negrąžino tinkamo vertimo. Patikrinkite jo konfigūraciją ir paslaugos būseną, tada bandykite dar kartą.
     test_authentication_required: DI teikėjui reikia autentifikavimo. Užbaikite agento prisijungimą arba patikrinkite teikėjo API raktą, tada bandykite dar kartą.

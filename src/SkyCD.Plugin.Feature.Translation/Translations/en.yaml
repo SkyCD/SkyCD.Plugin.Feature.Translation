@@ -1,5 +1,5 @@
 window:
-  general:
+  options:
     title: Translations
     provider: Provider
     api_key: API key
@@ -28,7 +28,7 @@ window:
     test_agent_start: The AI agent failed to start. Check that its executable is installed and SkyCD is allowed to launch it, then try again.
     test_empty_result: The AI backend returned an empty response. Check its configuration and service status, then try again.
 message:
-  general:
+  options:
     test_unavailable: This AI target is unavailable. Enable and configure it in Plugins.
     test_failed: The provider did not return a usable translation. Check its configuration and service status, then try again.
     test_authentication_required: The AI backend needs authentication. Complete the agent sign-in, or check the provider API key, then try again.
