@@ -1,30 +1,34 @@
-window.general.title: Vertimai
-window.general.provider: Teikėjas
-window.general.apiKey: API raktas
-window.general.region: Regionas
-window.general.googleSetup: Sukurkite „Google Cloud“ projektą, įjunkite „Cloud Translation“ API ir atsiskaitymo paskyrą, tada „Google Cloud“ konsolėje sukurkite API raktą. „Google“ taiko nemokamą mėnesio vertimo limitą, o už naudojimą virš jo imamas mokestis.
-window.general.googleSetupLink: Atidaryti „Google Cloud“ API kredencialus
-window.general.googleWebSetup: Naudojama neoficiali „Google Translate“ žiniatinklio sąsaja, kuriai nereikia API rakto. „Google“ viešai jos nepalaiko; nėra garantuoto prieinamumo, stabilumo ar paskelbtos kvotos, ji bet kada gali pasikeisti ar būti užblokuota.
-window.general.deepLFreeSetup: Sukurkite nemokamą „DeepL“ paskyrą ir savo paskyros „DeepL API“ raktų puslapyje nusikopijuokite API raktą. Nemokamas planas turi mėnesio simbolių limitą ir nereikalauja atsiskaitymo duomenų.
-window.general.deepLProSetup: Prenumeruokite „DeepL API Pro“ – mokamą planą, atsiskaitomą už simbolius, tada savo paskyros „DeepL API“ raktų puslapyje nusikopijuokite API raktą.
-window.general.deepLSetupLink: Atidaryti „DeepL API“ raktus
-window.general.azureSetup: „Azure“ portale sukurkite „Translator“ išteklį, tam reikia „Azure“ prenumeratos su įjungtu atsiskaitymu, tada nusikopijuokite vieną jo raktų. Jei jūsų išteklius naudoja regioną, jį įveskite.
-window.general.azureSetupLink: Atidaryti „Azure Translator“ išteklių
-window.general.unavailableAi: DI teikėjas nepasiekiamas
-window.general.unavailableAiSetup: Papildinių skiltyje įjunkite ir sukonfigūruokite šį modelį arba ACP agentą.
-window.general.aiBackendSetup: Vertimo užklausos siunčiamos pasirinktam DI teikėjui. Agentus ir teikėjus sukonfigūruokite skiltyje Parinktys → Papildiniai.
-window.general.testProvider: Išbandyti
-window.general.testUsage: Bandymas siunčia trumpą vertimo užklausą, kuri gali sumažinti teikėjo kvotą arba būti apmokestinta.
-window.general.testRunning: Bandomas vertimo teikėjas…
-window.general.testResultTitle: Vertimo bandymas
-window.general.testSucceeded: Teikėjas sėkmingai išvertė bandomąjį tekstą.
-window.general.testMissingKey: Norėdami išbandyti šį teikėją, įveskite API raktą.
-window.general.testRejected: Teikėjas atmetė užklausą. Patikrinkite API raktą, paskyros leidimus ir regioną, jei jo reikia.
-window.general.testQuota: Teikėjas pranešė apie naudojimo arba užklausų dažnio ribą. Patikrinkite kvotą arba bandykite vėliau.
-window.general.testNetwork: Nepavyko pasiekti teikėjo. Patikrinkite tinklo ryšį ir bandykite dar kartą.
-window.general.testTimeout: Baigėsi bandymo laukimo laikas. Patikrinkite ryšį arba bandykite vėliau.
-message.general.testUnavailable: Šis DI teikėjas nepasiekiamas. Įjunkite ir sukonfigūruokite jį papildinių skiltyje.
-message.general.testFailed: Teikėjas negrąžino tinkamo vertimo. Patikrinkite jo konfigūraciją ir paslaugos būseną, tada bandykite dar kartą.
-window.general.testAgentStart: Nepavyko paleisti DI agento. Patikrinkite, ar jo vykdomasis failas įdiegtas ir ar „SkyCD“ gali jį paleisti, tada bandykite dar kartą.
-message.general.testAuthenticationRequired: DI teikėjui reikia autentifikavimo. Užbaikite agento prisijungimą arba patikrinkite teikėjo API raktą, tada bandykite dar kartą.
-window.general.testEmptyResult: DI teikėjas grąžino tuščią atsaką. Patikrinkite jo konfigūraciją ir paslaugos būseną, tada bandykite dar kartą.
+window:
+  general:
+    title: Vertimai
+    provider: Teikėjas
+    api_key: API raktas
+    region: Regionas
+    google_setup: Sukurkite „Google Cloud“ projektą, įjunkite „Cloud Translation“ API ir atsiskaitymo paskyrą, tada „Google Cloud“ konsolėje sukurkite API raktą. „Google“ taiko nemokamą mėnesio vertimo limitą, o už naudojimą virš jo imamas mokestis.
+    google_setup_link: Atidaryti „Google Cloud“ API kredencialus
+    google_web_setup: Naudojama neoficiali „Google Translate“ žiniatinklio sąsaja, kuriai nereikia API rakto. „Google“ viešai jos nepalaiko; nėra garantuoto prieinamumo, stabilumo ar paskelbtos kvotos, ji bet kada gali pasikeisti ar būti užblokuota.
+    deep_l_free_setup: Sukurkite nemokamą „DeepL“ paskyrą ir savo paskyros „DeepL API“ raktų puslapyje nusikopijuokite API raktą. Nemokamas planas turi mėnesio simbolių limitą ir nereikalauja atsiskaitymo duomenų.
+    deep_l_pro_setup: Prenumeruokite „DeepL API Pro“ – mokamą planą, atsiskaitomą už simbolius, tada savo paskyros „DeepL API“ raktų puslapyje nusikopijuokite API raktą.
+    deep_l_setup_link: Atidaryti „DeepL API“ raktus
+    azure_setup: „Azure“ portale sukurkite „Translator“ išteklį, tam reikia „Azure“ prenumeratos su įjungtu atsiskaitymu, tada nusikopijuokite vieną jo raktų. Jei jūsų išteklius naudoja regioną, jį įveskite.
+    azure_setup_link: Atidaryti „Azure Translator“ išteklių
+    unavailable_ai: DI teikėjas nepasiekiamas
+    unavailable_ai_setup: Papildinių skiltyje įjunkite ir sukonfigūruokite šį modelį arba ACP agentą.
+    ai_backend_setup: Vertimo užklausos siunčiamos pasirinktam DI teikėjui. Agentus ir teikėjus sukonfigūruokite skiltyje Parinktys → Papildiniai.
+    test_provider: Išbandyti
+    test_usage: Bandymas siunčia trumpą vertimo užklausą, kuri gali sumažinti teikėjo kvotą arba būti apmokestinta.
+    test_running: Bandomas vertimo teikėjas…
+    test_result_title: Vertimo bandymas
+    test_succeeded: Teikėjas sėkmingai išvertė bandomąjį tekstą.
+    test_missing_key: Norėdami išbandyti šį teikėją, įveskite API raktą.
+    test_rejected: Teikėjas atmetė užklausą. Patikrinkite API raktą, paskyros leidimus ir regioną, jei jo reikia.
+    test_quota: Teikėjas pranešė apie naudojimo arba užklausų dažnio ribą. Patikrinkite kvotą arba bandykite vėliau.
+    test_network: Nepavyko pasiekti teikėjo. Patikrinkite tinklo ryšį ir bandykite dar kartą.
+    test_timeout: Baigėsi bandymo laukimo laikas. Patikrinkite ryšį arba bandykite vėliau.
+    test_agent_start: Nepavyko paleisti DI agento. Patikrinkite, ar jo vykdomasis failas įdiegtas ir ar „SkyCD“ gali jį paleisti, tada bandykite dar kartą.
+    test_empty_result: DI teikėjas grąžino tuščią atsaką. Patikrinkite jo konfigūraciją ir paslaugos būseną, tada bandykite dar kartą.
+message:
+  general:
+    test_unavailable: Šis DI teikėjas nepasiekiamas. Įjunkite ir sukonfigūruokite jį papildinių skiltyje.
+    test_failed: Teikėjas negrąžino tinkamo vertimo. Patikrinkite jo konfigūraciją ir paslaugos būseną, tada bandykite dar kartą.
+    test_authentication_required: DI teikėjui reikia autentifikavimo. Užbaikite agento prisijungimą arba patikrinkite teikėjo API raktą, tada bandykite dar kartą.
