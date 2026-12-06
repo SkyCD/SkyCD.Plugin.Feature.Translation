@@ -100,7 +100,7 @@ public sealed class TranslationOptionsTests
         var page = new TranslationsPage();
         page.InitializeAiTextGeneration(ai);
         page.InitializeDialogApi(dialogs);
-        LocalizationService.Current.Register("plugins." + ITranslator.ProviderId,
+        LocalizationService.Current.Register("plugins.feature.translation",
             new CatalogProvider(page.GetTranslations()));
         using var configuration = page.CreatePageAsync(new PluginConfigurationRequest
         {

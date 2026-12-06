@@ -1,10 +1,8 @@
-using SkyCD.Plugin.Feature.Translation.Contracts;
-
 namespace SkyCD.Plugin.Feature.Translation.Configuration;
 
 internal static class TranslationSettingsText
 {
-    private const string Prefix = "plugins." + ITranslator.ProviderId + ".ui.";
+    private const string Prefix = "plugins.feature.translation.ui.";
 
     public const string Title = Prefix + "Title";
     public const string Provider = Prefix + "Provider";
