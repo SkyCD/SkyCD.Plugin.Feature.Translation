@@ -1,30 +1,30 @@
-ui.Title: Vertimai
-ui.Provider: Teikėjas
-ui.ApiKey: API raktas
-ui.Region: Regionas
-ui.GoogleSetup: Sukurkite „Google Cloud“ projektą, įjunkite „Cloud Translation“ API ir atsiskaitymo paskyrą, tada „Google Cloud“ konsolėje sukurkite API raktą. „Google“ taiko nemokamą mėnesio vertimo limitą, o už naudojimą virš jo imamas mokestis.
-ui.GoogleSetupLink: Atidaryti „Google Cloud“ API kredencialus
-ui.GoogleWebSetup: Naudojama neoficiali „Google Translate“ žiniatinklio sąsaja, kuriai nereikia API rakto. „Google“ viešai jos nepalaiko; nėra garantuoto prieinamumo, stabilumo ar paskelbtos kvotos, ji bet kada gali pasikeisti ar būti užblokuota.
-ui.DeepLFreeSetup: Sukurkite nemokamą „DeepL“ paskyrą ir savo paskyros „DeepL API“ raktų puslapyje nusikopijuokite API raktą. Nemokamas planas turi mėnesio simbolių limitą ir nereikalauja atsiskaitymo duomenų.
-ui.DeepLProSetup: Prenumeruokite „DeepL API Pro“ – mokamą planą, atsiskaitomą už simbolius, tada savo paskyros „DeepL API“ raktų puslapyje nusikopijuokite API raktą.
-ui.DeepLSetupLink: Atidaryti „DeepL API“ raktus
-ui.AzureSetup: „Azure“ portale sukurkite „Translator“ išteklį, tam reikia „Azure“ prenumeratos su įjungtu atsiskaitymu, tada nusikopijuokite vieną jo raktų. Jei jūsų išteklius naudoja regioną, jį įveskite.
-ui.AzureSetupLink: Atidaryti „Azure Translator“ išteklių
-ui.UnavailableAi: DI teikėjas nepasiekiamas
-ui.UnavailableAiSetup: Papildinių skiltyje įjunkite ir sukonfigūruokite šį modelį arba ACP agentą.
-ui.AiBackendSetup: Vertimo užklausos siunčiamos pasirinktam DI teikėjui. Agentus ir teikėjus sukonfigūruokite skiltyje Parinktys → Papildiniai.
-ui.TestProvider: Išbandyti
-ui.TestUsage: Bandymas siunčia trumpą vertimo užklausą, kuri gali sumažinti teikėjo kvotą arba būti apmokestinta.
-ui.TestRunning: Bandomas vertimo teikėjas…
-ui.TestResultTitle: Vertimo bandymas
-ui.TestSucceeded: Teikėjas sėkmingai išvertė bandomąjį tekstą.
-ui.TestMissingKey: Norėdami išbandyti šį teikėją, įveskite API raktą.
-ui.TestRejected: Teikėjas atmetė užklausą. Patikrinkite API raktą, paskyros leidimus ir regioną, jei jo reikia.
-ui.TestQuota: Teikėjas pranešė apie naudojimo arba užklausų dažnio ribą. Patikrinkite kvotą arba bandykite vėliau.
-ui.TestNetwork: Nepavyko pasiekti teikėjo. Patikrinkite tinklo ryšį ir bandykite dar kartą.
-ui.TestTimeout: Baigėsi bandymo laukimo laikas. Patikrinkite ryšį arba bandykite vėliau.
-ui.TestUnavailable: Šis DI teikėjas nepasiekiamas. Įjunkite ir sukonfigūruokite jį papildinių skiltyje.
-ui.TestFailed: Teikėjas negrąžino tinkamo vertimo. Patikrinkite jo konfigūraciją ir paslaugos būseną, tada bandykite dar kartą.
-ui.TestAgentStart: Nepavyko paleisti DI agento. Patikrinkite, ar jo vykdomasis failas įdiegtas ir ar „SkyCD“ gali jį paleisti, tada bandykite dar kartą.
-ui.TestAuthenticationRequired: DI teikėjui reikia autentifikavimo. Užbaikite agento prisijungimą arba patikrinkite teikėjo API raktą, tada bandykite dar kartą.
-ui.TestEmptyResult: DI teikėjas grąžino tuščią atsaką. Patikrinkite jo konfigūraciją ir paslaugos būseną, tada bandykite dar kartą.
+window.general.title: Vertimai
+window.general.provider: Teikėjas
+window.general.apiKey: API raktas
+window.general.region: Regionas
+window.general.googleSetup: Sukurkite „Google Cloud“ projektą, įjunkite „Cloud Translation“ API ir atsiskaitymo paskyrą, tada „Google Cloud“ konsolėje sukurkite API raktą. „Google“ taiko nemokamą mėnesio vertimo limitą, o už naudojimą virš jo imamas mokestis.
+window.general.googleSetupLink: Atidaryti „Google Cloud“ API kredencialus
+window.general.googleWebSetup: Naudojama neoficiali „Google Translate“ žiniatinklio sąsaja, kuriai nereikia API rakto. „Google“ viešai jos nepalaiko; nėra garantuoto prieinamumo, stabilumo ar paskelbtos kvotos, ji bet kada gali pasikeisti ar būti užblokuota.
+window.general.deepLFreeSetup: Sukurkite nemokamą „DeepL“ paskyrą ir savo paskyros „DeepL API“ raktų puslapyje nusikopijuokite API raktą. Nemokamas planas turi mėnesio simbolių limitą ir nereikalauja atsiskaitymo duomenų.
+window.general.deepLProSetup: Prenumeruokite „DeepL API Pro“ – mokamą planą, atsiskaitomą už simbolius, tada savo paskyros „DeepL API“ raktų puslapyje nusikopijuokite API raktą.
+window.general.deepLSetupLink: Atidaryti „DeepL API“ raktus
+window.general.azureSetup: „Azure“ portale sukurkite „Translator“ išteklį, tam reikia „Azure“ prenumeratos su įjungtu atsiskaitymu, tada nusikopijuokite vieną jo raktų. Jei jūsų išteklius naudoja regioną, jį įveskite.
+window.general.azureSetupLink: Atidaryti „Azure Translator“ išteklių
+window.general.unavailableAi: DI teikėjas nepasiekiamas
+window.general.unavailableAiSetup: Papildinių skiltyje įjunkite ir sukonfigūruokite šį modelį arba ACP agentą.
+window.general.aiBackendSetup: Vertimo užklausos siunčiamos pasirinktam DI teikėjui. Agentus ir teikėjus sukonfigūruokite skiltyje Parinktys → Papildiniai.
+window.general.testProvider: Išbandyti
+window.general.testUsage: Bandymas siunčia trumpą vertimo užklausą, kuri gali sumažinti teikėjo kvotą arba būti apmokestinta.
+window.general.testRunning: Bandomas vertimo teikėjas…
+window.general.testResultTitle: Vertimo bandymas
+window.general.testSucceeded: Teikėjas sėkmingai išvertė bandomąjį tekstą.
+window.general.testMissingKey: Norėdami išbandyti šį teikėją, įveskite API raktą.
+window.general.testRejected: Teikėjas atmetė užklausą. Patikrinkite API raktą, paskyros leidimus ir regioną, jei jo reikia.
+window.general.testQuota: Teikėjas pranešė apie naudojimo arba užklausų dažnio ribą. Patikrinkite kvotą arba bandykite vėliau.
+window.general.testNetwork: Nepavyko pasiekti teikėjo. Patikrinkite tinklo ryšį ir bandykite dar kartą.
+window.general.testTimeout: Baigėsi bandymo laukimo laikas. Patikrinkite ryšį arba bandykite vėliau.
+message.general.testUnavailable: Šis DI teikėjas nepasiekiamas. Įjunkite ir sukonfigūruokite jį papildinių skiltyje.
+message.general.testFailed: Teikėjas negrąžino tinkamo vertimo. Patikrinkite jo konfigūraciją ir paslaugos būseną, tada bandykite dar kartą.
+window.general.testAgentStart: Nepavyko paleisti DI agento. Patikrinkite, ar jo vykdomasis failas įdiegtas ir ar „SkyCD“ gali jį paleisti, tada bandykite dar kartą.
+message.general.testAuthenticationRequired: DI teikėjui reikia autentifikavimo. Užbaikite agento prisijungimą arba patikrinkite teikėjo API raktą, tada bandykite dar kartą.
+window.general.testEmptyResult: DI teikėjas grąžino tuščią atsaką. Patikrinkite jo konfigūraciją ir paslaugos būseną, tada bandykite dar kartą.

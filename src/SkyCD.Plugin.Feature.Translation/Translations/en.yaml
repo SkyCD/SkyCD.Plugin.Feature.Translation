@@ -1,30 +1,30 @@
-ui.Title: Translations
-ui.Provider: Provider
-ui.ApiKey: API key
-ui.Region: Region
-ui.GoogleSetup: Create a Google Cloud project, enable the Cloud Translation API and a billing account, then create an API key in the Google Cloud console. Google applies a free monthly translation allowance; usage beyond it is billed.
-ui.GoogleSetupLink: Open Google Cloud API credentials
-ui.GoogleWebSetup: Uses the unofficial Google Translate web endpoint, which needs no API key. Google does not support it publicly; it has no guaranteed availability, stability, or published quota and may change or be blocked at any time.
-ui.DeepLFreeSetup: Create a free DeepL account, then copy your API key from the DeepL API keys page in your account. The Free plan has a monthly character limit and needs no billing details.
-ui.DeepLProSetup: Subscribe to DeepL API Pro, a paid plan billed per character, then copy your API key from the DeepL API keys page in your account.
-ui.DeepLSetupLink: Open DeepL API keys
-ui.AzureSetup: Create a Translator resource in the Azure portal, which requires an Azure subscription with billing enabled, then copy one of its keys. Enter the resource region if your resource uses one.
-ui.AzureSetupLink: Open Azure Translator resource
-ui.UnavailableAi: Unavailable AI backend
-ui.UnavailableAiSetup: Enable and configure this model or ACP agent in Plugins.
-ui.AiBackendSetup: Sends translation requests to the selected AI backend. Configure agents and providers under Options → Plugins.
-ui.TestProvider: Test
-ui.TestUsage: The test sends a short sample translation request, which may use your provider quota or incur charges.
-ui.TestRunning: Testing the translation provider…
-ui.TestResultTitle: Translation test
-ui.TestSucceeded: The provider translated the sample successfully.
-ui.TestMissingKey: Enter an API key to test this provider.
-ui.TestRejected: The provider rejected the request. Check the API key, account permissions, and region if required.
-ui.TestQuota: The provider reported a usage or rate limit. Check your quota or try again later.
-ui.TestNetwork: Could not reach the provider. Check your network connection and try again.
-ui.TestTimeout: The test timed out. Check your connection or try again later.
-ui.TestUnavailable: This AI target is unavailable. Enable and configure it in Plugins.
-ui.TestFailed: The provider did not return a usable translation. Check its configuration and service status, then try again.
-ui.TestAgentStart: The AI agent failed to start. Check that its executable is installed and SkyCD is allowed to launch it, then try again.
-ui.TestAuthenticationRequired: The AI backend needs authentication. Complete the agent sign-in, or check the provider API key, then try again.
-ui.TestEmptyResult: The AI backend returned an empty response. Check its configuration and service status, then try again.
+window.general.title: Translations
+window.general.provider: Provider
+window.general.apiKey: API key
+window.general.region: Region
+window.general.googleSetup: Create a Google Cloud project, enable the Cloud Translation API and a billing account, then create an API key in the Google Cloud console. Google applies a free monthly translation allowance; usage beyond it is billed.
+window.general.googleSetupLink: Open Google Cloud API credentials
+window.general.googleWebSetup: Uses the unofficial Google Translate web endpoint, which needs no API key. Google does not support it publicly; it has no guaranteed availability, stability, or published quota and may change or be blocked at any time.
+window.general.deepLFreeSetup: Create a free DeepL account, then copy your API key from the DeepL API keys page in your account. The Free plan has a monthly character limit and needs no billing details.
+window.general.deepLProSetup: Subscribe to DeepL API Pro, a paid plan billed per character, then copy your API key from the DeepL API keys page in your account.
+window.general.deepLSetupLink: Open DeepL API keys
+window.general.azureSetup: Create a Translator resource in the Azure portal, which requires an Azure subscription with billing enabled, then copy one of its keys. Enter the resource region if your resource uses one.
+window.general.azureSetupLink: Open Azure Translator resource
+window.general.unavailableAi: Unavailable AI backend
+window.general.unavailableAiSetup: Enable and configure this model or ACP agent in Plugins.
+window.general.aiBackendSetup: Sends translation requests to the selected AI backend. Configure agents and providers under Options → Plugins.
+window.general.testProvider: Test
+window.general.testUsage: The test sends a short sample translation request, which may use your provider quota or incur charges.
+window.general.testRunning: Testing the translation provider…
+window.general.testResultTitle: Translation test
+window.general.testSucceeded: The provider translated the sample successfully.
+window.general.testMissingKey: Enter an API key to test this provider.
+window.general.testRejected: The provider rejected the request. Check the API key, account permissions, and region if required.
+window.general.testQuota: The provider reported a usage or rate limit. Check your quota or try again later.
+window.general.testNetwork: Could not reach the provider. Check your network connection and try again.
+window.general.testTimeout: The test timed out. Check your connection or try again later.
+message.general.testUnavailable: This AI target is unavailable. Enable and configure it in Plugins.
+message.general.testFailed: The provider did not return a usable translation. Check its configuration and service status, then try again.
+window.general.testAgentStart: The AI agent failed to start. Check that its executable is installed and SkyCD is allowed to launch it, then try again.
+message.general.testAuthenticationRequired: The AI backend needs authentication. Complete the agent sign-in, or check the provider API key, then try again.
+window.general.testEmptyResult: The AI backend returned an empty response. Check its configuration and service status, then try again.
