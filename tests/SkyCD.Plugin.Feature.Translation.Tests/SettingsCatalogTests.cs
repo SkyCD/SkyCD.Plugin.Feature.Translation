@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using SkyCD.Plugin.Feature.Translation.Configuration;
+using SkyCD.SDK.Localization;
 using Xunit;
 using YamlDotNet.Serialization;
 
@@ -13,48 +14,48 @@ public sealed class SettingsCatalogTests
     [Fact]
     public void SupportedCulturesAreEnglishAndLithuanian()
     {
-        Assert.Equivalent(new[] { "en", "lt" }, new TranslationsPage().GetSupportedCultures());
+        Assert.Equivalent(new[] { "en", "lt" }, RegisteredCatalog().GetSupportedCultures());
     }
 
     [Fact]
     public void CatalogServesOnlyTheRequestedLanguage()
     {
-        var page = new TranslationsPage();
+        var catalogs = RegisteredCatalog();
 
-        Assert.Contains("API key", page.GetCatalog("en"));
-        Assert.DoesNotContain("API raktas", page.GetCatalog("en"));
-        Assert.Contains("API raktas", page.GetCatalog("lt"));
+        Assert.Contains("API key", catalogs.GetCatalog("en"));
+        Assert.DoesNotContain("API raktas", catalogs.GetCatalog("en"));
+        Assert.Contains("API raktas", catalogs.GetCatalog("lt"));
     }
 
     [Fact]
     public void UnknownCultureReturnsNullSoTheHostFallsBackToEnglish()
     {
-        Assert.Null(new TranslationsPage().GetCatalog("fr"));
+        Assert.Null(RegisteredCatalog().GetCatalog("fr"));
     }
 
     [Fact]
     public void BlankCultureIsRejected()
     {
-        Assert.Throws<ArgumentException>(() => new TranslationsPage().GetCatalog(" "));
+        Assert.Throws<ArgumentException>(() => RegisteredCatalog().GetCatalog(" "));
     }
 
     [Fact]
     public void CatalogsMatchTheEmbeddedDocuments()
     {
-        var page = new TranslationsPage();
-        var catalogs = page.GetTranslations();
+        var catalogs = RegisteredCatalog();
+        var translations = new TranslationsPage().GetTranslations();
 
-        Assert.Equivalent(new[] { "en", "lt" }, catalogs.Keys);
-        Assert.Equal(page.GetCatalog("en"), catalogs["en"]);
-        Assert.Equal(page.GetCatalog("lt"), catalogs["lt"]);
+        Assert.Equivalent(new[] { "en", "lt" }, translations.Keys);
+        Assert.Equal(catalogs.GetCatalog("en"), translations["en"]);
+        Assert.Equal(catalogs.GetCatalog("lt"), translations["lt"]);
     }
 
     [Fact]
     public void CatalogsParseToIdenticalFlatKeySets()
     {
-        var page = new TranslationsPage();
-        var english = Parse(page.GetCatalog("en")!);
-        var lithuanian = Parse(page.GetCatalog("lt")!);
+        var catalogs = RegisteredCatalog();
+        var english = Parse(catalogs.GetCatalog("en")!);
+        var lithuanian = Parse(catalogs.GetCatalog("lt")!);
 
         Assert.Equivalent(english.Keys, lithuanian.Keys);
         Assert.All(english.Values, value => Assert.NotNull(value));
@@ -63,7 +64,7 @@ public sealed class SettingsCatalogTests
     [Fact]
     public void EnglishCatalogCoversEverySettingsKey()
     {
-        var english = Parse(new TranslationsPage().GetCatalog("en")!);
+        var english = Parse(RegisteredCatalog().GetCatalog("en")!);
         const string scope = "plugins.skycd.translation.ui.";
         var fields = typeof(TranslationSettingsText).GetFields(BindingFlags.Public | BindingFlags.Static)
             .Where(field => field.IsLiteral)
@@ -75,6 +76,21 @@ public sealed class SettingsCatalogTests
             Assert.StartsWith(scope, key);
             Assert.True(english.ContainsKey(key[scope.Length..]), $"Missing key: {key}");
         }
+    }
+
+    private static EmbeddedTranslationCatalog RegisteredCatalog()
+    {
+        var page = new TranslationsPage();
+        var registry = new RecordingRegistry();
+        page.InitializeTranslationRegistry(registry);
+        return Assert.IsType<EmbeddedTranslationCatalog>(registry.Registered);
+    }
+
+    private sealed class RecordingRegistry : ITranslationRegistry
+    {
+        public EmbeddedTranslationCatalog? Registered { get; private set; }
+
+        public void RegisterCatalog(EmbeddedTranslationCatalog catalog) => Registered = catalog;
     }
 
     private static Dictionary<string, string?> Parse(string yaml) =>
