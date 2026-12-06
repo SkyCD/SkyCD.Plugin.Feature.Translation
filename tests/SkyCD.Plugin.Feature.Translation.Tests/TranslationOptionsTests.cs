@@ -38,7 +38,7 @@ public sealed class TranslationOptionsTests
 
         Assert.IsType<Arc>(button.Content);
         Assert.False(button.IsEnabled);
-        Assert.Equal(LocalizationService.Current.Get(TranslationSettingsText.TestRunning),
+        Assert.Equal(TranslationSettingsText.Text.Get(TranslationSettingsText.TestRunning),
             AutomationProperties.GetName(button));
 
         button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -49,8 +49,8 @@ public sealed class TranslationOptionsTests
         PumpUntil(() => dialogs.Questions.Count > 0, "the result dialog never appeared");
 
         var question = Assert.Single(dialogs.Questions);
-        Assert.Equal(LocalizationService.Current.Get(TranslationSettingsText.TestResultTitle), question.Title);
-        Assert.Equal(LocalizationService.Current.Get(TranslationSettingsText.TestSucceeded), question.Question);
+        Assert.Equal(TranslationSettingsText.Text.Get(TranslationSettingsText.TestResultTitle), question.Title);
+        Assert.Equal(TranslationSettingsText.Text.Get(TranslationSettingsText.TestSucceeded), question.Question);
         Assert.Equal(QuestionButtons.Ok, question.Buttons);
         PumpUntil(() => button.Content is not Arc && button.IsEnabled, "the test button was not restored");
     }
@@ -67,8 +67,8 @@ public sealed class TranslationOptionsTests
         PumpUntil(() => dialogs.Questions.Count > 0, "the failure dialog never appeared");
 
         var question = Assert.Single(dialogs.Questions);
-        Assert.Equal(LocalizationService.Current.Get(TranslationSettingsText.TestResultTitle), question.Title);
-        Assert.Equal(LocalizationService.Current.Get(TranslationSettingsText.TestFailed), question.Question);
+        Assert.Equal(TranslationSettingsText.Text.Get(TranslationSettingsText.TestResultTitle), question.Title);
+        Assert.Equal(TranslationSettingsText.Text.Get(TranslationSettingsText.TestFailed), question.Question);
         PumpUntil(() => button.Content is not Arc && button.IsEnabled, "the test button was not restored");
     }
 
@@ -100,7 +100,7 @@ public sealed class TranslationOptionsTests
         var page = new TranslationsPage();
         page.InitializeAiTextGeneration(ai);
         page.InitializeDialogApi(dialogs);
-        LocalizationService.Current.Register("plugins.feature.translation",
+        LocalizationService.Current.Register(TranslationSettingsText.Namespace,
             new CatalogProvider(page.GetTranslations()));
         using var configuration = page.CreatePageAsync(new PluginConfigurationRequest
         {

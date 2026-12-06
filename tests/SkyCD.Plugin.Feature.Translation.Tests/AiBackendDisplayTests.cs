@@ -50,7 +50,7 @@ public sealed class AiBackendDisplayTests
     public void UnknownDestinationShowsGuidanceInstead()
     {
         var service = new LocalizationService();
-        service.Register("plugins.feature.translation", new TranslationsPage());
+        service.Register(TranslationSettingsText.Namespace, new TranslationsPage());
 
         foreach (var destination in new[] { "unknown", "UNKNOWN", "", "  " })
         {
@@ -58,9 +58,9 @@ public sealed class AiBackendDisplayTests
                 new AiTextTarget("agent", "Agent · ACP", destination)).SetupKey);
 
             Assert.Equal(TranslationSettingsText.AiBackendSetup, key);
-            Assert.NotEqual(key, service.Get(key, CultureInfo.GetCultureInfo("en")));
-            Assert.NotEqual(service.Get(key, CultureInfo.GetCultureInfo("en")),
-                service.Get(key, CultureInfo.GetCultureInfo("lt-LT")));
+            Assert.NotEqual(key, service.ForNamespace(TranslationSettingsText.Namespace).Get(key, CultureInfo.GetCultureInfo("en")));
+            Assert.NotEqual(service.ForNamespace(TranslationSettingsText.Namespace).Get(key, CultureInfo.GetCultureInfo("en")),
+                service.ForNamespace(TranslationSettingsText.Namespace).Get(key, CultureInfo.GetCultureInfo("lt-LT")));
         }
     }
 

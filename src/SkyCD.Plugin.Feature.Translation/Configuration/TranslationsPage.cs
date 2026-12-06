@@ -33,7 +33,7 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
     public void InitializeDialogApi(IHostDialogApi api) => dialogApi = api;
 
     public IReadOnlyList<PluginConfigurationDescriptor> Configurations =>
-        [new("translations", LocalizationService.Current.Get(TranslationSettingsText.Title))];
+        [new("translations", TranslationSettingsText.Text.Get(TranslationSettingsText.Title))];
 
     private static readonly EmbeddedTranslationCatalog Catalogs =
         new(typeof(TranslationsPage).Assembly, "SkyCD.Plugin.Feature.Translation.Translations.");
@@ -81,7 +81,7 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
                     icon.Bind(Layoutable.HeightProperty, icon.GetResourceObservable("SkyIconSize"));
                     var name = new TextBlock { Text = backend.Name, VerticalAlignment = VerticalAlignment.Center };
                     if (backend.NameKey is { } nameKey)
-                        name.Bind(TextBlock.TextProperty, TranslateExtension.CreateBinding(nameKey));
+                        name.Bind(TextBlock.TextProperty, TranslateExtension.CreateBinding(TranslationSettingsText.Namespace, nameKey));
                     var row = new StackPanel
                     {
                         Orientation = Orientation.Horizontal,
@@ -121,14 +121,14 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
             {
                 testContentBinding?.Dispose();
                 testContentBinding = test.Bind(ContentControl.ContentProperty,
-                    TranslateExtension.CreateBinding(key));
+                    TranslateExtension.CreateBinding(TranslationSettingsText.Namespace, key));
             }
 
             void BindTestName(string key)
             {
                 testNameBinding?.Dispose();
                 testNameBinding = test.Bind(AutomationProperties.NameProperty,
-                    TranslateExtension.CreateBinding(key));
+                    TranslateExtension.CreateBinding(TranslationSettingsText.Namespace, key));
             }
 
             BindTestContent(TranslationSettingsText.TestProvider);
@@ -175,7 +175,7 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
                 statusBinding?.Dispose();
                 status.IsVisible = textKey is not null;
                 statusBinding = textKey is null ? null :
-                    status.Bind(TextBlock.TextProperty, TranslateExtension.CreateBinding(textKey));
+                    status.Bind(TextBlock.TextProperty, TranslateExtension.CreateBinding(TranslationSettingsText.Namespace, textKey));
             }
 
             void SetTesting(bool testing)
@@ -209,8 +209,8 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
                 try
                 {
                     await dialogApi.AskAsync(new QuestionRequest(
-                        LocalizationService.Current.Get(TranslationSettingsText.TestResultTitle),
-                        LocalizationService.Current.Get(resultKey),
+                        TranslationSettingsText.Text.Get(TranslationSettingsText.TestResultTitle),
+                        TranslationSettingsText.Text.Get(resultKey),
                         QuestionButtons.Ok));
                 }
                 catch (Exception)
@@ -226,7 +226,7 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
                 detailsBinding = null;
                 details.Text = selected.Setup;
                 if (selected.SetupKey is { } setupKey)
-                    detailsBinding = details.Bind(TextBlock.TextProperty, TranslateExtension.CreateBinding(setupKey));
+                    detailsBinding = details.Bind(TextBlock.TextProperty, TranslateExtension.CreateBinding(TranslationSettingsText.Namespace, setupKey));
                 details.IsVisible = selected.SetupKey is not null || !string.IsNullOrWhiteSpace(selected.Setup);
 
                 setupLinkBinding?.Dispose();
@@ -238,9 +238,9 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
                 if (selected.SetupLinkKey is { } setupLinkKey)
                 {
                     setupLinkBinding = setupLinkText.Bind(TextBlock.TextProperty,
-                        TranslateExtension.CreateBinding(setupLinkKey));
+                        TranslateExtension.CreateBinding(TranslationSettingsText.Namespace, setupLinkKey));
                     setupLinkNameBinding = setupLink.Bind(AutomationProperties.NameProperty,
-                        TranslateExtension.CreateBinding(setupLinkKey));
+                        TranslateExtension.CreateBinding(TranslationSettingsText.Namespace, setupLinkKey));
                 }
                 else
                 {
@@ -368,7 +368,7 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
     private static TextBlock LocalizedLabel(string key)
     {
         var label = new TextBlock();
-        label.Bind(TextBlock.TextProperty, TranslateExtension.CreateBinding(key));
+        label.Bind(TextBlock.TextProperty, TranslateExtension.CreateBinding(TranslationSettingsText.Namespace, key));
         return label;
     }
 }
