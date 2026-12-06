@@ -4,16 +4,20 @@ window:
     provider: Provider
     api_key: API key
     region: Region
-    google_setup: Create a Google Cloud project, enable the Cloud Translation API and a billing account, then create an API key in the Google Cloud console. Google applies a free monthly translation allowance; usage beyond it is billed.
-    google_setup_link: Open Google Cloud API credentials
-    google_web_setup: Uses the unofficial Google Translate web endpoint, which needs no API key. Google does not support it publicly; it has no guaranteed availability, stability, or published quota and may change or be blocked at any time.
-    deep_l_free_setup: Create a free DeepL account, then copy your API key from the DeepL API keys page in your account. The Free plan has a monthly character limit and needs no billing details.
-    deep_l_pro_setup: Subscribe to DeepL API Pro, a paid plan billed per character, then copy your API key from the DeepL API keys page in your account.
-    deep_l_setup_link: Open DeepL API keys
-    azure_setup: Create a Translator resource in the Azure portal, which requires an Azure subscription with billing enabled, then copy one of its keys. Enter the resource region if your resource uses one.
-    azure_setup_link: Open Azure Translator resource
-    unavailable_ai: Unavailable AI backend
-    unavailable_ai_setup: Enable and configure this model or ACP agent in Plugins.
+    google:
+      setup: Create a Google Cloud project, enable the Cloud Translation API and a billing account, then create an API key in the Google Cloud console. Google applies a free monthly translation allowance; usage beyond it is billed.
+      link: Open Google Cloud API credentials
+      web: Uses the unofficial Google Translate web endpoint, which needs no API key. Google does not support it publicly; it has no guaranteed availability, stability, or published quota and may change or be blocked at any time.
+    deepl:
+      free: Create a free DeepL account, then copy your API key from the DeepL API keys page in your account. The Free plan has a monthly character limit and needs no billing details.
+      pro: Subscribe to DeepL API Pro, a paid plan billed per character, then copy your API key from the DeepL API keys page in your account.
+      link: Open DeepL API keys
+    azure:
+      setup: Create a Translator resource in the Azure portal, which requires an Azure subscription with billing enabled, then copy one of its keys. Enter the resource region if your resource uses one.
+      link: Open Azure Translator resource
+    unavailable_ai:
+      label: Unavailable AI backend
+      setup: Enable and configure this model or ACP agent in Plugins.
     ai_backend_setup: Sends translation requests to the selected AI backend. Configure agents and providers under Options → Plugins.
     test:
       button: Test

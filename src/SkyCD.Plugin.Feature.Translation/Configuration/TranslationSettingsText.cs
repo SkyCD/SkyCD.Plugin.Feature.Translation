@@ -17,16 +17,16 @@ internal static class TranslationSettingsText
     public const string Provider = "window.options.provider";
     public const string ApiKey = "window.options.api_key";
     public const string Region = "window.options.region";
-    public const string GoogleSetup = "window.options.google_setup";
-    public const string GoogleSetupLink = "window.options.google_setup_link";
-    public const string GoogleWebSetup = "window.options.google_web_setup";
-    public const string DeepLFreeSetup = "window.options.deep_l_free_setup";
-    public const string DeepLProSetup = "window.options.deep_l_pro_setup";
-    public const string DeepLSetupLink = "window.options.deep_l_setup_link";
-    public const string AzureSetup = "window.options.azure_setup";
-    public const string AzureSetupLink = "window.options.azure_setup_link";
-    public const string UnavailableAi = "window.options.unavailable_ai";
-    public const string UnavailableAiSetup = "window.options.unavailable_ai_setup";
+    public const string GoogleSetup = "window.options.google.setup";
+    public const string GoogleSetupLink = "window.options.google.link";
+    public const string GoogleWebSetup = "window.options.google.web";
+    public const string DeepLFreeSetup = "window.options.deepl.free";
+    public const string DeepLProSetup = "window.options.deepl.pro";
+    public const string DeepLSetupLink = "window.options.deepl.link";
+    public const string AzureSetup = "window.options.azure.setup";
+    public const string AzureSetupLink = "window.options.azure.link";
+    public const string UnavailableAi = "window.options.unavailable_ai.label";
+    public const string UnavailableAiSetup = "window.options.unavailable_ai.setup";
     public const string AiBackendSetup = "window.options.ai_backend_setup";
 
     public const string TestProvider = "window.options.test.button";
