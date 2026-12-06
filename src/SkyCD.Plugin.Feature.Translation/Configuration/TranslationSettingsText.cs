@@ -29,19 +29,19 @@ internal static class TranslationSettingsText
     public const string UnavailableAiSetup = "window.options.unavailable_ai_setup";
     public const string AiBackendSetup = "window.options.ai_backend_setup";
 
-    public const string TestProvider = "window.options.test_provider";
-    public const string TestUsage = "window.options.test_usage";
-    public const string TestRunning = "window.options.test_running";
-    public const string TestResultTitle = "window.options.test_result_title";
-    public const string TestSucceeded = "window.options.test_succeeded";
-    public const string TestMissingKey = "window.options.test_missing_key";
-    public const string TestRejected = "window.options.test_rejected";
-    public const string TestQuota = "window.options.test_quota";
-    public const string TestNetwork = "window.options.test_network";
-    public const string TestTimeout = "window.options.test_timeout";
-    public const string TestUnavailable = "message.options.test_unavailable";
-    public const string TestFailed = "message.options.test_failed";
-    public const string TestAgentStart = "window.options.test_agent_start";
-    public const string TestAuthenticationRequired = "message.options.test_authentication_required";
-    public const string TestEmptyResult = "window.options.test_empty_result";
+    public const string TestProvider = "window.options.test";
+    public const string TestUsage = "window.options.test_hint";
+    public const string TestRunning = "window.options.testing";
+    public const string TestResultTitle = "dialog.test.title";
+    public const string TestSucceeded = "message.test.succeeded";
+    public const string TestMissingKey = "message.test.missing_key";
+    public const string TestRejected = "message.test.rejected";
+    public const string TestQuota = "message.test.quota";
+    public const string TestNetwork = "message.test.network";
+    public const string TestTimeout = "message.test.timeout";
+    public const string TestUnavailable = "message.test.unavailable";
+    public const string TestFailed = "message.test.failed";
+    public const string TestAgentStart = "message.test.agent_start";
+    public const string TestAuthenticationRequired = "message.test.authentication_required";
+    public const string TestEmptyResult = "message.test.empty_result";
 }

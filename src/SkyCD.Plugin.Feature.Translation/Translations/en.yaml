@@ -15,20 +15,22 @@ window:
     unavailable_ai: Unavailable AI backend
     unavailable_ai_setup: Enable and configure this model or ACP agent in Plugins.
     ai_backend_setup: Sends translation requests to the selected AI backend. Configure agents and providers under Options → Plugins.
-    test_provider: Test
-    test_usage: The test sends a short sample translation request, which may use your provider quota or incur charges.
-    test_running: Testing the translation provider…
-    test_result_title: Translation test
-    test_succeeded: The provider translated the sample successfully.
-    test_missing_key: Enter an API key to test this provider.
-    test_rejected: The provider rejected the request. Check the API key, account permissions, and region if required.
-    test_quota: The provider reported a usage or rate limit. Check your quota or try again later.
-    test_network: Could not reach the provider. Check your network connection and try again.
-    test_timeout: The test timed out. Check your connection or try again later.
-    test_agent_start: The AI agent failed to start. Check that its executable is installed and SkyCD is allowed to launch it, then try again.
-    test_empty_result: The AI backend returned an empty response. Check its configuration and service status, then try again.
+    test: Test
+    test_hint: The test sends a short sample translation request, which may use your provider quota or incur charges.
+    testing: Testing the translation provider…
+dialog:
+  test:
+    title: Translation test
 message:
-  options:
-    test_unavailable: This AI target is unavailable. Enable and configure it in Plugins.
-    test_failed: The provider did not return a usable translation. Check its configuration and service status, then try again.
-    test_authentication_required: The AI backend needs authentication. Complete the agent sign-in, or check the provider API key, then try again.
+  test:
+    succeeded: The provider translated the sample successfully.
+    missing_key: Enter an API key to test this provider.
+    rejected: The provider rejected the request. Check the API key, account permissions, and region if required.
+    quota: The provider reported a usage or rate limit. Check your quota or try again later.
+    network: Could not reach the provider. Check your network connection and try again.
+    timeout: The test timed out. Check your connection or try again later.
+    agent_start: The AI agent failed to start. Check that its executable is installed and SkyCD is allowed to launch it, then try again.
+    empty_result: The AI backend returned an empty response. Check its configuration and service status, then try again.
+    unavailable: This AI target is unavailable. Enable and configure it in Plugins.
+    failed: The provider did not return a usable translation. Check its configuration and service status, then try again.
+    authentication_required: The AI backend needs authentication. Complete the agent sign-in, or check the provider API key, then try again.
