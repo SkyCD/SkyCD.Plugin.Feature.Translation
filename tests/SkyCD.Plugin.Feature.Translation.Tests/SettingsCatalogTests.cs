@@ -65,7 +65,7 @@ public sealed class SettingsCatalogTests
     public void EnglishCatalogCoversEverySettingsKey()
     {
         var english = Parse(RegisteredCatalog().GetCatalog("en")!);
-        const string scope = "plugins.feature.translation.ui.";
+        const string scope = "plugins.feature.translation.";
         var fields = typeof(TranslationSettingsText).GetFields(BindingFlags.Public | BindingFlags.Static)
             .Where(field => field.IsLiteral)
             .Select(field => (string)field.GetRawConstantValue()!);
