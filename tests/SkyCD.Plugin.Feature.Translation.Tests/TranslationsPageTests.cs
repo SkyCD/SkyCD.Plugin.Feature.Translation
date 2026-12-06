@@ -14,7 +14,7 @@ public sealed class TranslationsPageTests
     public void TranslationsPage_ProvidesSettingsTextForBothApplicationLanguages()
     {
         var service = new LocalizationService();
-        service.Register("plugins.feature.translation", new TranslationsPage());
+        service.Register(TranslationSettingsText.Namespace, new TranslationsPage());
 
         var english = CultureInfo.GetCultureInfo("en");
         var lithuanian = CultureInfo.GetCultureInfo("lt-LT");
@@ -53,7 +53,7 @@ public sealed class TranslationsPageTests
     public void SetupTextExplainsProviderRequirements(string backendId, string expectedText)
     {
         var service = new LocalizationService();
-        service.Register("plugins.feature.translation", new TranslationsPage());
+        service.Register(TranslationSettingsText.Namespace, new TranslationsPage());
         var backend = Assert.Single(TranslationBackend.All, candidate => candidate.Id == backendId);
 
         Assert.Contains(expectedText, service.Get(Assert.IsType<string>(backend.SetupKey),
@@ -66,7 +66,7 @@ public sealed class TranslationsPageTests
     public void KeylessBackendHasSetupTextButNoLinkOrKey(string backendId)
     {
         var service = new LocalizationService();
-        service.Register("plugins.feature.translation", new TranslationsPage());
+        service.Register(TranslationSettingsText.Namespace, new TranslationsPage());
         var backend = TranslationBackend.FromSettings(new Dictionary<string, string?>
         {
             ["backend"] = backendId

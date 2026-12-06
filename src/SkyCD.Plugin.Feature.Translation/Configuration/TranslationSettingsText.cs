@@ -1,38 +1,47 @@
+using SkyCD.Plugin.Feature.Translation.Contracts;
+using SkyCD.SDK.Localization;
+using SkyCD.UI.Localization;
+
 namespace SkyCD.Plugin.Feature.Translation.Configuration;
 
 internal static class TranslationSettingsText
 {
-    private const string Prefix = "plugins.feature.translation.ui.";
+    /// <summary>Translation namespace for this plugin, derived like the host registry derives it.</summary>
+    internal static readonly string Namespace = TranslationNamespace.FromAssemblyName(
+        typeof(TranslationSettingsText).Assembly.GetName().Name, ITranslator.ProviderId);
 
-    public const string Title = Prefix + "Title";
-    public const string Provider = Prefix + "Provider";
-    public const string ApiKey = Prefix + "ApiKey";
-    public const string Region = Prefix + "Region";
-    public const string GoogleSetup = Prefix + "GoogleSetup";
-    public const string GoogleSetupLink = Prefix + "GoogleSetupLink";
-    public const string GoogleWebSetup = Prefix + "GoogleWebSetup";
-    public const string DeepLFreeSetup = Prefix + "DeepLFreeSetup";
-    public const string DeepLProSetup = Prefix + "DeepLProSetup";
-    public const string DeepLSetupLink = Prefix + "DeepLSetupLink";
-    public const string AzureSetup = Prefix + "AzureSetup";
-    public const string AzureSetupLink = Prefix + "AzureSetupLink";
-    public const string UnavailableAi = Prefix + "UnavailableAi";
-    public const string UnavailableAiSetup = Prefix + "UnavailableAiSetup";
-    public const string AiBackendSetup = Prefix + "AiBackendSetup";
+    /// <summary>Short-key lookups in <see cref="Namespace"/>.</summary>
+    internal static readonly ILocalizationScope Text = LocalizationService.Current.ForNamespace(Namespace);
 
-    public const string TestProvider = Prefix + "TestProvider";
-    public const string TestUsage = Prefix + "TestUsage";
-    public const string TestRunning = Prefix + "TestRunning";
-    public const string TestResultTitle = Prefix + "TestResultTitle";
-    public const string TestSucceeded = Prefix + "TestSucceeded";
-    public const string TestMissingKey = Prefix + "TestMissingKey";
-    public const string TestRejected = Prefix + "TestRejected";
-    public const string TestQuota = Prefix + "TestQuota";
-    public const string TestNetwork = Prefix + "TestNetwork";
-    public const string TestTimeout = Prefix + "TestTimeout";
-    public const string TestUnavailable = Prefix + "TestUnavailable";
-    public const string TestFailed = Prefix + "TestFailed";
-    public const string TestAgentStart = Prefix + "TestAgentStart";
-    public const string TestAuthenticationRequired = Prefix + "TestAuthenticationRequired";
-    public const string TestEmptyResult = Prefix + "TestEmptyResult";
+    public const string Title = "ui.Title";
+    public const string Provider = "ui.Provider";
+    public const string ApiKey = "ui.ApiKey";
+    public const string Region = "ui.Region";
+    public const string GoogleSetup = "ui.GoogleSetup";
+    public const string GoogleSetupLink = "ui.GoogleSetupLink";
+    public const string GoogleWebSetup = "ui.GoogleWebSetup";
+    public const string DeepLFreeSetup = "ui.DeepLFreeSetup";
+    public const string DeepLProSetup = "ui.DeepLProSetup";
+    public const string DeepLSetupLink = "ui.DeepLSetupLink";
+    public const string AzureSetup = "ui.AzureSetup";
+    public const string AzureSetupLink = "ui.AzureSetupLink";
+    public const string UnavailableAi = "ui.UnavailableAi";
+    public const string UnavailableAiSetup = "ui.UnavailableAiSetup";
+    public const string AiBackendSetup = "ui.AiBackendSetup";
+
+    public const string TestProvider = "ui.TestProvider";
+    public const string TestUsage = "ui.TestUsage";
+    public const string TestRunning = "ui.TestRunning";
+    public const string TestResultTitle = "ui.TestResultTitle";
+    public const string TestSucceeded = "ui.TestSucceeded";
+    public const string TestMissingKey = "ui.TestMissingKey";
+    public const string TestRejected = "ui.TestRejected";
+    public const string TestQuota = "ui.TestQuota";
+    public const string TestNetwork = "ui.TestNetwork";
+    public const string TestTimeout = "ui.TestTimeout";
+    public const string TestUnavailable = "ui.TestUnavailable";
+    public const string TestFailed = "ui.TestFailed";
+    public const string TestAgentStart = "ui.TestAgentStart";
+    public const string TestAuthenticationRequired = "ui.TestAuthenticationRequired";
+    public const string TestEmptyResult = "ui.TestEmptyResult";
 }
