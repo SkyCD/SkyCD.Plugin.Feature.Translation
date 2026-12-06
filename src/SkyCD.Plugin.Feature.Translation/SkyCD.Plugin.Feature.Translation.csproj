@@ -33,6 +33,6 @@
     <ItemGroup>
         <None Include="../../LICENSE;../../README.md" Pack="true" PackagePath="" />
         <EmbeddedResource Include="Assets/icon.ico" LogicalName="SkyCD.Plugin.Icon.ico" />
-        <EmbeddedResource Include="Configuration\*.yaml" />
+        <EmbeddedResource Include="Translations\*.yaml" />
     </ItemGroup>
 </Project>
