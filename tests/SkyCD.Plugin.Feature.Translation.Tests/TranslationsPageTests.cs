@@ -18,16 +18,16 @@ public sealed class TranslationsPageTests
 
         var english = CultureInfo.GetCultureInfo("en");
         var lithuanian = CultureInfo.GetCultureInfo("lt-LT");
-        Assert.Equal("Translations", service.Get(TranslationSettingsText.Title, english));
-        Assert.Equal("Vertimai", service.Get(TranslationSettingsText.Title, lithuanian));
-        Assert.Equal("Teikėjas", service.Get(TranslationSettingsText.Provider, lithuanian));
-        Assert.Equal("API raktas", service.Get(TranslationSettingsText.ApiKey, lithuanian));
-        Assert.Equal("Regionas", service.Get(TranslationSettingsText.Region, lithuanian));
+        Assert.Equal("Translations", service.ForNamespace(TranslationSettingsText.Namespace).Get(TranslationSettingsText.Title, english));
+        Assert.Equal("Vertimai", service.ForNamespace(TranslationSettingsText.Namespace).Get(TranslationSettingsText.Title, lithuanian));
+        Assert.Equal("Teikėjas", service.ForNamespace(TranslationSettingsText.Namespace).Get(TranslationSettingsText.Provider, lithuanian));
+        Assert.Equal("API raktas", service.ForNamespace(TranslationSettingsText.Namespace).Get(TranslationSettingsText.ApiKey, lithuanian));
+        Assert.Equal("Regionas", service.ForNamespace(TranslationSettingsText.Namespace).Get(TranslationSettingsText.Region, lithuanian));
         foreach (var backend in TranslationBackend.All)
         {
             var key = Assert.IsType<string>(backend.SetupKey);
-            Assert.NotEqual(key, service.Get(key, english));
-            Assert.NotEqual(service.Get(key, english), service.Get(key, lithuanian));
+            Assert.NotEqual(key, service.ForNamespace(TranslationSettingsText.Namespace).Get(key, english));
+            Assert.NotEqual(service.ForNamespace(TranslationSettingsText.Namespace).Get(key, english), service.ForNamespace(TranslationSettingsText.Namespace).Get(key, lithuanian));
         }
     }
 
@@ -56,7 +56,7 @@ public sealed class TranslationsPageTests
         service.Register(TranslationSettingsText.Namespace, new TranslationsPage());
         var backend = Assert.Single(TranslationBackend.All, candidate => candidate.Id == backendId);
 
-        Assert.Contains(expectedText, service.Get(Assert.IsType<string>(backend.SetupKey),
+        Assert.Contains(expectedText, service.ForNamespace(TranslationSettingsText.Namespace).Get(Assert.IsType<string>(backend.SetupKey),
             CultureInfo.GetCultureInfo("en")), StringComparison.OrdinalIgnoreCase);
     }
 
@@ -76,6 +76,6 @@ public sealed class TranslationsPageTests
         Assert.Null(backend.SetupUrl);
         Assert.Null(backend.SetupLinkKey);
         var setupKey = Assert.IsType<string>(backend.SetupKey);
-        Assert.NotEqual(setupKey, service.Get(setupKey, CultureInfo.GetCultureInfo("en")));
+        Assert.NotEqual(setupKey, service.ForNamespace(TranslationSettingsText.Namespace).Get(setupKey, CultureInfo.GetCultureInfo("en")));
     }
 }
