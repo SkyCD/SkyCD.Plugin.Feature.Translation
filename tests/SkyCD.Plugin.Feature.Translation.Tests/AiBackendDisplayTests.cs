@@ -64,7 +64,7 @@ public sealed class AiBackendDisplayTests
         }
     }
 
-    [Fact]
+    [AvaloniaFact]
     public void AgentIconIgnoresUnusablePaths()
     {
         Assert.Null(AgentIcon.TryCreate(null));
