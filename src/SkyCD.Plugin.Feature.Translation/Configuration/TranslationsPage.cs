@@ -17,20 +17,18 @@ using SkyCD.SDK.Capabilities.AiText;
 using SkyCD.SDK.Capabilities.Configuration;
 using SkyCD.SDK.Capabilities.Ui;
 using SkyCD.SDK.Localization;
+using SkyCD.UI.Controls.Inputs;
 using SkyCD.UI.Icons;
 using SkyCD.UI.Localization;
 
 namespace SkyCD.Plugin.Feature.Translation.Configuration;
 
-public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGenerationConsumer,
-    IHostDialogConsumer, ILocalizationPluginCapability, ITranslationRegistryConsumer
+public sealed class TranslationsPage(IHostDialogService? dialogApi = null) : IPluginConfigurationCapability,
+    IAiTextGenerationConsumer, ILocalizationPluginCapability, ITranslationRegistryConsumer
 {
     private IAiTextGenerationApi? aiText;
-    private IHostDialogApi? dialogApi;
 
     public void InitializeAiTextGeneration(IAiTextGenerationApi api) => aiText = api;
-
-    public void InitializeDialogApi(IHostDialogApi api) => dialogApi = api;
 
     public IReadOnlyList<PluginConfigurationDescriptor> Configurations =>
         [new("translations", TranslationSettingsText.Text.Get(TranslationSettingsText.Title))];
@@ -103,12 +101,12 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
                 HorizontalAlignment = HorizontalAlignment.Left,
                 Content = setupLinkText
             };
-            var keyLabel = LocalizedLabel(TranslationSettingsText.ApiKey);
-            var key = new TextBox { PasswordChar = '●' };
-            AutomationProperties.SetLabeledBy(key, keyLabel);
-            var regionLabel = LocalizedLabel(TranslationSettingsText.Region);
-            var region = new TextBox { Text = settings.GetValueOrDefault(TranslationBackend.RegionSetting) };
-            AutomationProperties.SetLabeledBy(region, regionLabel);
+            var key = new LabeledTextBox { PasswordChar = '●' };
+            key.Bind(LabeledTextBox.LabelProperty,
+                TranslateExtension.CreateBinding(TranslationSettingsText.Namespace, TranslationSettingsText.ApiKey));
+            var region = new LabeledTextBox { Text = settings.GetValueOrDefault(TranslationBackend.RegionSetting) };
+            region.Bind(LabeledTextBox.LabelProperty,
+                TranslateExtension.CreateBinding(TranslationSettingsText.Namespace, TranslationSettingsText.Region));
             var test = new Button
             {
                 Name = "TranslationTestButton",
@@ -133,15 +131,13 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
 
             BindTestContent(TranslationSettingsText.TestProvider);
             BindTestName(TranslationSettingsText.TestProvider);
-            var keyRow = new Grid
+            var keyField = new Grid
             {
                 ColumnDefinitions = new ColumnDefinitions("*,Auto"),
                 Children = { key, test }
             };
             Grid.SetColumn(test, 1);
-            keyRow.Bind(Grid.ColumnSpacingProperty, keyRow.GetResourceObservable("SkySpaceSm"));
-            var keyField = new StackPanel { Children = { keyLabel, keyRow } };
-            keyField.Bind(StackPanel.SpacingProperty, keyField.GetResourceObservable("SkySpaceXxs"));
+            keyField.Bind(Grid.ColumnSpacingProperty, keyField.GetResourceObservable("SkySpaceSm"));
             var usage = LocalizedLabel(TranslationSettingsText.TestUsage);
             usage.TextWrapping = TextWrapping.Wrap;
             var status = new TextBlock { TextWrapping = TextWrapping.Wrap, IsVisible = false };
@@ -248,9 +244,10 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
                     AutomationProperties.SetName(setupLink, null);
                 }
 
-                keyLabel.IsVisible = key.IsVisible = selected.ApiKeySetting is not null;
+                key.IsVisible = selected.ApiKeySetting is not null;
+                test.VerticalAlignment = key.IsVisible ? VerticalAlignment.Bottom : VerticalAlignment.Center;
                 key.Text = selected.ApiKeySetting is { } setting ? settings.GetValueOrDefault(setting) : null;
-                regionLabel.IsVisible = region.IsVisible = selected.Id == "azure";
+                region.IsVisible = selected.Id == "azure";
             }
 
             void SaveFields()
@@ -322,7 +319,7 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
             saveFields = SaveFields;
             var panel = new StackPanel
             {
-                Children = { Field(providerLabel, picker), details, setupLink, keyField, Field(regionLabel, region), usage, status }
+                Children = { Field(providerLabel, picker), details, setupLink, keyField, region, usage, status }
             };
             panel.DetachedFromVisualTree += (_, _) =>
             {
