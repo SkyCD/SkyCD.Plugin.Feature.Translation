@@ -8,9 +8,8 @@ Install **Translation** from **Options → Plugins → Browse** and restart SkyC
 ## Build
 
 The plugin uses the host-supplied `SkyCD.UI` assembly, so a SkyCD checkout must be available
-at `.host/SkyCD` or through the `SkyCDHostRoot` MSBuild property. The translation contracts
-(`SkyCD.Plugin.Feature.Translation.Contracts`) live in `src/` beside the plugin. Install the
-.NET 10 SDK and configure the SkyCD GitHub Packages source with a credential that has
+at `.host/SkyCD` or through the `SkyCDHostRoot` MSBuild property. Install the .NET 10 SDK and
+configure the SkyCD GitHub Packages source with a credential that has
 `read:packages` access.
 
 ```sh
@@ -38,10 +37,11 @@ pwsh -File ../SkyCD/tools/scripts/ci/test-standalone-plugin.ps1 -PluginProject s
 
 ## Releases
 
-The plugin and its contracts package version together. After a version bump merges, tag the
-commit with the package version prefixed by `v`. GitHub Actions builds both packages, publishes
-them to GitHub Packages, and attaches them to the GitHub Release. The Pages workflow regenerates
-the marketplace manifest and the NuGet registration feed from published releases; the feed only
-lists the installable plugin package, not the contracts library.
+The Translation package includes the public provisioning interfaces. The plugin also implements
+the legacy translator interface supplied by SkyCD so existing GenDesc consumers continue to work.
+
+After a version bump merges, tag the commit with the package version prefixed by `v`. GitHub
+Actions publishes the Translation package to GitHub Packages and attaches it to the GitHub
+Release. The Pages workflow regenerates the marketplace manifest and NuGet feed.
 
 [Marketplace manifest](https://skycd.github.io/SkyCD.Plugin.Feature.Translation/plugins.json) · [NuGet service index](https://skycd.github.io/SkyCD.Plugin.Feature.Translation/index.json)

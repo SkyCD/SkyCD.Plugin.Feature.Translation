@@ -1,6 +1,6 @@
 using SkyCD.SDK.Capabilities.Provisioning;
 
-namespace SkyCD.Plugin.Feature.Translation.Contracts;
+namespace SkyCD.Plugin.Feature.Translation.Provisioning;
 
 /// <summary>Receives the translation provider after the host activates both plugins.</summary>
 /// <remarks>
