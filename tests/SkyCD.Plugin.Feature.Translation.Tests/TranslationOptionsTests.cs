@@ -97,9 +97,8 @@ public sealed class TranslationOptionsTests
 
     private static PageHost ShowPage(FakeAi ai, RecordingDialogApi dialogs)
     {
-        var page = new TranslationsPage();
+        var page = new TranslationsPage(dialogApi: dialogs);
         page.InitializeAiTextGeneration(ai);
-        page.InitializeDialogApi(dialogs);
         LocalizationService.Current.Register(TranslationSettingsText.Namespace,
             new CatalogProvider(page.GetTranslations()));
         using var configuration = page.CreatePageAsync(new PluginConfigurationRequest
@@ -153,7 +152,7 @@ public sealed class TranslationOptionsTests
         }
     }
 
-    private sealed class RecordingDialogApi : IHostDialogApi
+    private sealed class RecordingDialogApi : IHostDialogService
     {
         public List<QuestionRequest> Questions { get; } = new();
 
@@ -163,7 +162,8 @@ public sealed class TranslationOptionsTests
             return Task.FromResult(QuestionResult.Ok);
         }
 
-        public Task ShowAsync(HostWindowRequest request) => Task.CompletedTask;
+        public Task<QuestionResult> ShowAsync(string title, int width, int height,
+            Func<Action<QuestionResult>, object> createContent) => Task.FromResult(QuestionResult.Cancel);
     }
 
     private sealed class CatalogProvider(IReadOnlyDictionary<string, string> catalogs) : ITranslationProvider
