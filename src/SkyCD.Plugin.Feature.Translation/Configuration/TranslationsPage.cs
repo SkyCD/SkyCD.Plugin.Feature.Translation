@@ -22,18 +22,17 @@ using SkyCD.UI.Localization;
 
 namespace SkyCD.Plugin.Feature.Translation.Configuration;
 
-public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGenerationConsumer,
-    IHostDialogConsumer, ILocalizationPluginCapability, ITranslationRegistryConsumer
+public sealed class TranslationsPage(ITranslationProvider? translations = null, IHostDialogService? dialogApi = null) : IPluginConfigurationCapability, IAiTextGenerationConsumer,
+    ILocalizationPluginCapability, ITranslationRegistryConsumer
 {
+    private readonly ITranslationProvider text = translations ?? new ScopedTranslationProvider(TranslationSettingsText.Text);
+
     private IAiTextGenerationApi? aiText;
-    private IHostDialogApi? dialogApi;
 
     public void InitializeAiTextGeneration(IAiTextGenerationApi api) => aiText = api;
 
-    public void InitializeDialogApi(IHostDialogApi api) => dialogApi = api;
-
     public IReadOnlyList<PluginConfigurationDescriptor> Configurations =>
-        [new("translations", TranslationSettingsText.Text.Get(TranslationSettingsText.Title))];
+        [new("translations", text.Get(TranslationSettingsText.Title))];
 
     private static readonly EmbeddedTranslationCatalog Catalogs =
         new(typeof(TranslationsPage).Assembly, "SkyCD.Plugin.Feature.Translation.Translations.");
@@ -209,8 +208,8 @@ public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGe
                 try
                 {
                     await dialogApi.AskAsync(new QuestionRequest(
-                        TranslationSettingsText.Text.Get(TranslationSettingsText.TestResultTitle),
-                        TranslationSettingsText.Text.Get(resultKey),
+                        text.Get(TranslationSettingsText.TestResultTitle),
+                        text.Get(resultKey),
                         QuestionButtons.Ok));
                 }
                 catch (Exception)
