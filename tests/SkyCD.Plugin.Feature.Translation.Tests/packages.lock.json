@@ -37,6 +37,12 @@
           "Microsoft.TestPlatform.TestHost": "18.11.0"
         }
       },
+      "SkyCD.Plugin.Feature.Translation.Contracts": {
+        "type": "Direct",
+        "requested": "[0.2.0, 0.2.0]",
+        "resolved": "0.2.0",
+        "contentHash": "Li+3w5IKjYFbmQjKTJQhoJokHn72Rz0d34it0JydUZfbxA4flk29b972CyNEOd/46K04SL/R5xxpFF8FtHFzOg=="
+      },
       "SkyCD.SDK": {
         "type": "Direct",
         "requested": "[3.0.0-alpha.31, 3.0.0-alpha.31]",
@@ -778,9 +784,6 @@
           "IconPacks.Avalonia.Lucide": "[2.0.0, )",
           "SkyCD.Resource.Icons.LlmBackends": "[0.2.0, )"
         }
-      },
-      "skycd.plugin.feature.translation.contracts": {
-        "type": "Project"
       },
       "skycd.ui": {
         "type": "Project",

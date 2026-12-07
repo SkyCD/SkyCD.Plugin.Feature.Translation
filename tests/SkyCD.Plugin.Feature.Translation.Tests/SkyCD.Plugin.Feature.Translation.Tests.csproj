@@ -13,11 +13,11 @@
         <PackageReference Include="Avalonia.Headless.XUnit" Version="12.1.6" />
         <PackageReference Include="Avalonia.Themes.Simple" Version="12.1.6" />
         <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
+        <PackageReference Include="SkyCD.Plugin.Feature.Translation.Contracts" Version="[0.2.0]" />
         <PackageReference Include="SkyCD.SDK" Version="[$(SkyCdSdkVersion)]" />
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="../../src/SkyCD.Plugin.Feature.Translation/SkyCD.Plugin.Feature.Translation.csproj" />
-        <ProjectReference Include="../../src/SkyCD.Plugin.Feature.Translation.Contracts/SkyCD.Plugin.Feature.Translation.Contracts.csproj" />
         <ProjectReference Include="$(SkyCDHostRoot)/src/SkyCD.UI/SkyCD.UI.csproj" />
     </ItemGroup>
 </Project>

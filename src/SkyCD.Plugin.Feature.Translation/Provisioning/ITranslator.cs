@@ -3,7 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using SkyCD.SDK.Capabilities;
 
-namespace SkyCD.Plugin.Feature.Translation.Contracts;
+namespace SkyCD.Plugin.Feature.Translation.Provisioning;
 
 /// <summary>Translates plain text using the backend selected in SkyCD's Translations settings.</summary>
 public interface ITranslator : IPluginCapability

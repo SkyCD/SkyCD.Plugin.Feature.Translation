@@ -28,20 +28,8 @@ jobs:
       version: ${{ inputs.version || '' }}
       skycd-ref: 99a6eab6bdcffc5f554d7b3da82710c2ba7869d7
 
-  release-contracts:
-    permissions:
-      contents: write
-      packages: write
-    uses: SkyCD/SkyCD/.github/workflows/plugin-release.yml@main
-    with:
-      publish: ${{ github.event_name == 'push' && github.ref_type == 'tag' || github.event_name == 'workflow_dispatch' && inputs.version != '' }}
-      version: ${{ inputs.version || '' }}
-      package-id: SkyCD.Plugin.Feature.Translation.Contracts
-      project: src/SkyCD.Plugin.Feature.Translation.Contracts/SkyCD.Plugin.Feature.Translation.Contracts.csproj
-      skycd-ref: 99a6eab6bdcffc5f554d7b3da82710c2ba7869d7
-
   pack:
-    needs: [release, release-contracts]
+    needs: release
     runs-on: ubuntu-latest
     steps:
       - name: Confirm shared release validation completed
