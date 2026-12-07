@@ -2,7 +2,7 @@ using System.IO;
 using System.Reflection;
 using SkyCD.Plugin.Feature.Translation;
 using SkyCD.SDK.Lifecycle;
-using SkyCD.Plugin.Feature.Translation.Contracts;
+using SkyCD.Plugin.Feature.Translation.Provisioning;
 using Xunit;
 
 namespace SkyCD.Plugin.Feature.Translation.Tests;
@@ -18,6 +18,18 @@ public sealed class PluginMetadataTests
 
         Assert.NotNull(id);
         Assert.Equal(ITranslator.ProviderId, id.Id);
+    }
+
+    [Fact]
+    public void ExposesMergedContractsAndKeepsTheHostTranslatorIdentity()
+    {
+        var plugin = new TranslationPlugin();
+        var assembly = typeof(TranslationPlugin).Assembly;
+
+        Assert.Same(assembly, typeof(ITranslator).Assembly);
+        Assert.Same(assembly, typeof(ITranslationConsumer).Assembly);
+        Assert.IsAssignableFrom<ITranslator>(plugin);
+        Assert.IsAssignableFrom<SkyCD.Plugin.Feature.Translation.Contracts.ITranslator>(plugin);
     }
 
     [Fact]

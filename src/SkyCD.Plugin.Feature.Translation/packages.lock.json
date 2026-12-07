@@ -75,6 +75,12 @@
           "IconPacks.Avalonia.Core": "2.0.0"
         }
       },
+      "SkyCD.Plugin.Feature.Translation.Contracts": {
+        "type": "Direct",
+        "requested": "[0.2.0, 0.2.0]",
+        "resolved": "0.2.0",
+        "contentHash": "Li+3w5IKjYFbmQjKTJQhoJokHn72Rz0d34it0JydUZfbxA4flk29b972CyNEOd/46K04SL/R5xxpFF8FtHFzOg=="
+      },
       "SkyCD.Resource.Icons.LlmBackends": {
         "type": "Direct",
         "requested": "[0.2.0, )",
@@ -534,9 +540,6 @@
         "dependencies": {
           "Humanizer.Core": "[3.0.10, )"
         }
-      },
-      "skycd.plugin.feature.translation.contracts": {
-        "type": "Project"
       },
       "skycd.ui": {
         "type": "Project",

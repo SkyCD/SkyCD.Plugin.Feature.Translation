@@ -1,3 +1,5 @@
+extern alias LegacyTranslationContracts;
+
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -10,16 +12,17 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
-using SkyCD.Plugin.Feature.Translation.Contracts;
 using SkyCD.Plugin.Feature.Translation.Configuration;
 using SkyCD.Plugin.Feature.Translation.Exceptions;
 using SkyCD.Plugin.Feature.Translation.Parsing;
+using SkyCD.Plugin.Feature.Translation.Provisioning;
 using SkyCD.SDK.Capabilities.Configuration;
 using SkyCD.SDK.Capabilities.AiText;
+using LegacyTranslator = LegacyTranslationContracts::SkyCD.Plugin.Feature.Translation.Contracts.ITranslator;
 
 namespace SkyCD.Plugin.Feature.Translation;
 
-public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, IAiTextGenerationConsumer
+public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, LegacyTranslator, IAiTextGenerationConsumer
 {
     private const int BatchLimit = 25;
     private const int AzureCharacterLimit = 50_000;
