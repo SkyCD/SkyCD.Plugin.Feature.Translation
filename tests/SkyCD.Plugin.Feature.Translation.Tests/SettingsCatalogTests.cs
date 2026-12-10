@@ -40,17 +40,6 @@ public sealed class SettingsCatalogTests
     }
 
     [Fact]
-    public void CatalogsMatchTheEmbeddedDocuments()
-    {
-        var catalogs = RegisteredCatalog();
-        var translations = new TranslationsPage().GetTranslations();
-
-        Assert.Equivalent(new[] { "en", "lt" }, translations.Keys);
-        Assert.Equal(catalogs.GetCatalog("en"), translations["en"]);
-        Assert.Equal(catalogs.GetCatalog("lt"), translations["lt"]);
-    }
-
-    [Fact]
     public void CatalogsParseToIdenticalFlatKeySets()
     {
         var catalogs = RegisteredCatalog();
@@ -78,11 +67,10 @@ public sealed class SettingsCatalogTests
         }
     }
 
-    private static EmbeddedTranslationCatalog RegisteredCatalog()
+    internal static EmbeddedTranslationCatalog RegisteredCatalog()
     {
-        var page = new TranslationsPage();
         var registry = new RecordingRegistry();
-        page.InitializeTranslationRegistry(registry);
+        _ = new TranslationsPage(registry: registry);
         return Assert.IsType<EmbeddedTranslationCatalog>(registry.Registered);
     }
 

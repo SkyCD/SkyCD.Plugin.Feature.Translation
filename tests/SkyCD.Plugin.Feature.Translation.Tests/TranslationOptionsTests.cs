@@ -99,8 +99,7 @@ public sealed class TranslationOptionsTests
     {
         var page = new TranslationsPage(dialogApi: dialogs);
         page.InitializeAiTextGeneration(ai);
-        LocalizationService.Current.Register(TranslationSettingsText.Namespace,
-            new CatalogProvider(page.GetTranslations()));
+        LocalizationService.Current.Register(TranslationSettingsText.Namespace, SettingsCatalogTests.RegisteredCatalog().GetCatalog);
         using var configuration = page.CreatePageAsync(new PluginConfigurationRequest
         {
             ConfigurationId = "translations",
@@ -166,8 +165,4 @@ public sealed class TranslationOptionsTests
             Func<Action<QuestionResult>, object> createContent) => Task.FromResult(QuestionResult.Cancel);
     }
 
-    private sealed class CatalogProvider(IReadOnlyDictionary<string, string> catalogs) : ITranslationProvider
-    {
-        public IReadOnlyDictionary<string, string> GetTranslations() => catalogs;
-    }
 }
