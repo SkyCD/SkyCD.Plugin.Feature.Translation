@@ -99,8 +99,7 @@ public sealed class TranslationOptionsTests
     {
         var page = new TranslationsPage(dialogApi: dialogs);
         page.InitializeAiTextGeneration(ai);
-        TranslationCatalogRegistration.Register(LocalizationService.Current, TranslationSettingsText.Namespace,
-            [SettingsCatalogTests.RegisteredCatalog()]);
+        LocalizationService.Current.Register(TranslationSettingsText.Namespace, SettingsCatalogTests.RegisteredCatalog().GetCatalog);
         using var configuration = page.CreatePageAsync(new PluginConfigurationRequest
         {
             ConfigurationId = "translations",
