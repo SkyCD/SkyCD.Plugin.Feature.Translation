@@ -92,7 +92,7 @@ public sealed class OptionsTranslationSetupLinkTests
         string backend, ThemeVariant? theme = null)
     {
         var page = new TranslationsPage();
-        LocalizationService.Current.Register(TranslationSettingsText.Namespace, page);
+        TranslationCatalogRegistration.Register(LocalizationService.Current, TranslationSettingsText.Namespace, page);
         using var configuration = await page.CreatePageAsync(new PluginConfigurationRequest
         {
             ConfigurationId = "translations",
