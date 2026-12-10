@@ -23,10 +23,19 @@ using SkyCD.UI.Localization;
 
 namespace SkyCD.Plugin.Feature.Translation.Configuration;
 
-public sealed class TranslationsPage(ITranslationProvider? translations = null, IHostDialogService? dialogApi = null) : IPluginConfigurationCapability, IAiTextGenerationConsumer,
-    ITranslationRegistryConsumer
+public sealed class TranslationsPage : IPluginConfigurationCapability, IAiTextGenerationConsumer
 {
-    private readonly ITranslationProvider text = translations ?? new ScopedTranslationProvider(TranslationSettingsText.Text);
+    private readonly ITranslationProvider text;
+    private readonly IHostDialogService? dialogApi;
+
+    public TranslationsPage(ITranslationProvider? translations = null, IHostDialogService? dialogApi = null,
+        ITranslationRegistry? registry = null)
+    {
+        text = translations ?? new ScopedTranslationProvider(TranslationSettingsText.Text);
+        this.dialogApi = dialogApi;
+        registry?.RegisterCatalog(Catalogs);
+    }
+
 
     private IAiTextGenerationApi? aiText;
 
@@ -37,10 +46,6 @@ public sealed class TranslationsPage(ITranslationProvider? translations = null, 
 
     private static readonly EmbeddedTranslationCatalog Catalogs =
         new(typeof(TranslationsPage).Assembly, "SkyCD.Plugin.Feature.Translation.Translations.");
-
-    /// <inheritdoc />
-    public void InitializeTranslationRegistry(ITranslationRegistry registry) =>
-        registry.RegisterCatalog(Catalogs);
 
     public Task<PluginConfigurationPage> CreatePageAsync(PluginConfigurationRequest request,
         CancellationToken cancellationToken = default)

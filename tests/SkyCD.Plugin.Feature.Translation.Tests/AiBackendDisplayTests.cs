@@ -50,7 +50,8 @@ public sealed class AiBackendDisplayTests
     public void UnknownDestinationShowsGuidanceInstead()
     {
         var service = new LocalizationService();
-        TranslationCatalogRegistration.Register(service, TranslationSettingsText.Namespace, new TranslationsPage());
+        TranslationCatalogRegistration.Register(service, TranslationSettingsText.Namespace,
+            [SettingsCatalogTests.RegisteredCatalog()]);
 
         foreach (var destination in new[] { "unknown", "UNKNOWN", "", "  " })
         {

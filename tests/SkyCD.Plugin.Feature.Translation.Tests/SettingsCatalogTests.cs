@@ -67,11 +67,10 @@ public sealed class SettingsCatalogTests
         }
     }
 
-    private static EmbeddedTranslationCatalog RegisteredCatalog()
+    internal static EmbeddedTranslationCatalog RegisteredCatalog()
     {
-        var page = new TranslationsPage();
         var registry = new RecordingRegistry();
-        page.InitializeTranslationRegistry(registry);
+        _ = new TranslationsPage(registry: registry);
         return Assert.IsType<EmbeddedTranslationCatalog>(registry.Registered);
     }
 

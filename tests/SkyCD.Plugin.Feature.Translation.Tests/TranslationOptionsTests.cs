@@ -100,7 +100,7 @@ public sealed class TranslationOptionsTests
         var page = new TranslationsPage(dialogApi: dialogs);
         page.InitializeAiTextGeneration(ai);
         TranslationCatalogRegistration.Register(LocalizationService.Current, TranslationSettingsText.Namespace,
-            page);
+            [SettingsCatalogTests.RegisteredCatalog()]);
         using var configuration = page.CreatePageAsync(new PluginConfigurationRequest
         {
             ConfigurationId = "translations",
