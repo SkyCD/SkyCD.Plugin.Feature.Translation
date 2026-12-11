@@ -39,3 +39,21 @@ message:
     unavailable: This AI target is unavailable. Enable and configure it in Plugins.
     failed: The provider did not return a usable translation. Check its configuration and service status, then try again.
     authentication_required: The AI backend needs authentication. Complete the agent sign-in, or check the provider API key, then try again.
+
+exceptions:
+  sky_cd:
+    plugin:
+      feature:
+        translation:
+          exceptions:
+            translation_empty_result_exception: "The translation service returned an empty result."
+            translation_google_endpoint_refused_exception: "The unofficial Google Translate service refused the request."
+            translation_google_endpoint_throttled_exception: "The unofficial Google Translate service is limiting requests. Try again later."
+            translation_google_endpoint_unreachable_exception: "Could not reach the unofficial Google Translate service. Check the network connection."
+            translation_google_unexpected_response_exception: "The unofficial Google Translate service returned an unexpected response."
+            translation_missing_api_key_exception: "Enter an API key for the selected provider in Options → Translations."
+            translation_service_failure_exception: "The translation service request did not complete successfully."
+            translation_timeout_exception: "The translation service did not respond within the time limit."
+            translation_unexpected_result_count_exception: "The translation service returned an unexpected number of results."
+            translation_unsupported_target_language_exception: "The selected translation service does not support the target language."
+            translation_value_size_limit_exception: "A value exceeds the selected translation service’s request limit."

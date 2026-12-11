@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Text.Json;
 using SkyCD.Plugin.Feature.Translation.Configuration;
+using SkyCD.Plugin.Feature.Translation.Exceptions;
 using SkyCD.SDK.Localization;
 using Xunit;
 using YamlDotNet.Serialization;
@@ -65,6 +67,25 @@ public sealed class SettingsCatalogTests
             Assert.DoesNotContain(TranslationSettingsText.Namespace, key);
             Assert.True(english.ContainsKey(key), $"Missing key: {key}");
         }
+    }
+
+    [Theory]
+    [InlineData("en")]
+    [InlineData("lt")]
+    public void CatalogCoversEveryTypedTranslationRequestError(string culture)
+    {
+        var entries = Parse(RegisteredCatalog().GetCatalog(culture)!);
+        var baseType = typeof(TranslationRequestException);
+        var exceptions = baseType.Assembly.GetTypes()
+            .Where(type => !type.IsAbstract && type.IsSubclassOf(baseType)).ToArray();
+
+        Assert.NotEmpty(exceptions);
+        Assert.All(exceptions, type =>
+        {
+            var name = JsonNamingPolicy.SnakeCaseLower.ConvertName(type.Name);
+            Assert.True(entries.ContainsKey("exceptions.sky_cd.plugin.feature.translation.exceptions." + name),
+                $"Missing translation for {type.Name} in {culture}");
+        });
     }
 
     internal static EmbeddedTranslationCatalog RegisteredCatalog()
