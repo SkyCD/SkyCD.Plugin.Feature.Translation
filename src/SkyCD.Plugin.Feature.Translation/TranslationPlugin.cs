@@ -71,7 +71,7 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, Le
             : string.Empty;
         if (selected.ApiKeySetting is not null && string.IsNullOrWhiteSpace(key))
         {
-            throw new TranslationRequestException($"enter an API key for {selected.Name} in Options → Translations");
+            throw new TranslationMissingApiKeyException(selected.Name);
         }
 
         var translated = new List<string>(values.Count);
@@ -93,7 +93,7 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, Le
                     var errorBody = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
                     if (TranslationProviderErrorClassifier.IsUnsupportedTargetLanguage(response.StatusCode, errorBody))
                     {
-                        throw new TranslationRequestException("the target language is not supported by the service");
+                        throw new TranslationUnsupportedTargetLanguageException();
                     }
                 }
 
@@ -109,7 +109,7 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, Le
                 };
                 if (items.GetArrayLength() != batch.Length)
                 {
-                    throw new TranslationRequestException("the service returned an unexpected number of results");
+                    throw new TranslationUnexpectedResultCountException();
                 }
 
                 foreach (var item in items.EnumerateArray())
@@ -120,7 +120,7 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, Le
                         if (!item.TryGetProperty("translations", out var translations) ||
                             translations.ValueKind != JsonValueKind.Array || translations.GetArrayLength() == 0)
                         {
-                            throw new TranslationRequestException("the service returned an empty result");
+                            throw new TranslationEmptyResultException();
                         }
 
                         value = translations[0].GetProperty("text");
@@ -134,7 +134,7 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, Le
 
                     if (value.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(value.GetString()))
                     {
-                        throw new TranslationRequestException("the service returned an empty result");
+                        throw new TranslationEmptyResultException();
                     }
 
                     translated.Add(value.GetString()!);
@@ -142,11 +142,11 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, Le
             }
             catch (OperationCanceledException exception) when (!cancellationToken.IsCancellationRequested)
             {
-                throw new TranslationRequestException("the service request timed out", exception);
+                throw new TranslationTimeoutException(exception);
             }
             catch (Exception exception) when (exception is HttpRequestException or JsonException or KeyNotFoundException)
             {
-                throw new TranslationRequestException("the service request did not complete successfully", exception);
+                throw new TranslationServiceFailureException(exception);
             }
         }
 
@@ -200,7 +200,7 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, Le
         {
             if (value.Length > GoogleWebValueLimit)
             {
-                throw new TranslationRequestException($"an individual value exceeds the {backendName} request limit");
+                throw new TranslationValueSizeLimitException(backendName);
             }
 
             yield return [value];
@@ -218,7 +218,7 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, Le
             var valueSize = measure(value);
             if (valueSize > limit - baseSize)
             {
-                throw new TranslationRequestException($"an individual value exceeds the {backendName} request limit");
+                throw new TranslationValueSizeLimitException(backendName);
             }
 
             var separator = batch.Count > 0 ? separatorSize : 0;
@@ -251,13 +251,11 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, Le
             }
             catch (OperationCanceledException exception) when (!cancellationToken.IsCancellationRequested)
             {
-                throw new TranslationRequestException("the service request timed out", exception);
+                throw new TranslationTimeoutException(exception);
             }
             catch (HttpRequestException exception)
             {
-                throw new TranslationRequestException(
-                    "the unofficial Google Translate endpoint could not be reached; check the network connection",
-                    exception);
+                throw new TranslationGoogleEndpointUnreachableException(exception);
             }
 
             using (response)
@@ -270,9 +268,7 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, Le
                         continue;
                     }
 
-                    throw new TranslationRequestException(
-                        "the unofficial Google Translate endpoint is throttling requests; try again later",
-                        new HttpRequestException("The endpoint is throttling requests.", null, response.StatusCode));
+                    throw new TranslationGoogleEndpointThrottledException(response.StatusCode);
                 }
 
                 if (!response.IsSuccessStatusCode)
@@ -280,12 +276,10 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, Le
                     var errorBody = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
                     if (TranslationProviderErrorClassifier.IsUnsupportedTargetLanguage(response.StatusCode, errorBody))
                     {
-                        throw new TranslationRequestException("the target language is not supported by the service");
+                        throw new TranslationUnsupportedTargetLanguageException();
                     }
 
-                    throw new TranslationRequestException(
-                        "the unofficial Google Translate endpoint refused the request; it may be blocked or unavailable",
-                        new HttpRequestException("The endpoint refused the request.", null, response.StatusCode));
+                    throw new TranslationGoogleEndpointRefusedException(response.StatusCode);
                 }
 
                 return await ParseWebResponseAsync(response, cancellationToken).ConfigureAwait(false);
@@ -304,8 +298,7 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, Le
         }
         catch (JsonException exception)
         {
-            throw new TranslationRequestException(
-                "the unofficial Google Translate endpoint returned an unexpected response; it may have changed", exception);
+            throw new TranslationGoogleUnexpectedResponseException(exception);
         }
 
         using (result)
@@ -314,8 +307,7 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, Le
             if (root.ValueKind != JsonValueKind.Array || root.GetArrayLength() == 0 ||
                 root[0].ValueKind != JsonValueKind.Array)
             {
-                throw new TranslationRequestException(
-                    "the unofficial Google Translate endpoint returned an unexpected response; it may have changed");
+                throw new TranslationGoogleUnexpectedResponseException();
             }
 
             var translated = new StringBuilder();
@@ -330,7 +322,7 @@ public sealed class TranslationPlugin : IPluginSettingsConsumer, ITranslator, Le
 
             if (string.IsNullOrWhiteSpace(translated.ToString()))
             {
-                throw new TranslationRequestException("the service returned an empty result");
+                throw new TranslationEmptyResultException();
             }
 
             return translated.ToString();
